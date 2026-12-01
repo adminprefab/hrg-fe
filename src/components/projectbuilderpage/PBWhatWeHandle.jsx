@@ -2,7 +2,7 @@ import React from "react";
 import { motion } from "framer-motion";
 import SectionLabel from "@/components/shared/SectionLabel";
 import AnimatedHeading from "@/components/shared/AnimatedHeading";
-import { PRICING, money } from "@/lib/projectPricing";
+import { PRICING, money, deliveryCost } from "@/lib/projectPricing";
 
 const CARDS = [
   {
@@ -28,18 +28,18 @@ const CARDS = [
   },
 ];
 
-export default function PBWhatWeHandle() {
+export default function PBWhatWeHandle({ home = false }) {
   return (
     <section id="scopes" className="py-20 md:py-24 bg-background scroll-mt-24">
       <div className="max-w-7xl mx-auto px-6">
         <div className="max-w-2xl">
           <SectionLabel>What HRG handles</SectionLabel>
-          <AnimatedHeading className="font-heading text-3xl md:text-4xl font-normal text-balance">
-            The building at <em className="font-serif italic">$100 a square foot.</em>
+          <AnimatedHeading className={home ? "hrg-materials-heading font-heading" : "font-heading text-3xl md:text-4xl font-normal text-balance"}>
+            {home ? `Prefab materials: ${money(PRICING.materialsRate)} per sq. ft.` : <>The building at <em className="font-serif italic">$100 a square foot.</em></>}
           </AnimatedHeading>
-          <p className="mt-4 text-foreground/60 leading-relaxed">
-            Your prefabricated building is priced by the square foot. Land development and site
-            work and assembly are optional add-ons, each shown with its own projected budget.
+          <p className={home ? "hrg-materials-detail mt-4 leading-relaxed" : "mt-4 text-foreground/60 leading-relaxed"}>
+            {home ? `Delivery adds ${money(deliveryCost(1))} per sq. ft. Plans, permits, site work and assembly are priced separately when needed.` :
+              "Your prefabricated building is priced by the square foot. Land development and site work and assembly are optional add-ons, each shown with its own projected budget."}
           </p>
         </div>
 
@@ -56,7 +56,7 @@ export default function PBWhatWeHandle() {
               }`}
             >
               <span className="text-xs font-bold uppercase tracking-[0.15em] text-foreground/50">
-                {c.tag}
+                {home && c.featured ? "Materials only" : c.tag}
               </span>
               {c.price && (
                 <span className="mt-4 font-heading text-4xl font-bold text-primary">{c.price}</span>

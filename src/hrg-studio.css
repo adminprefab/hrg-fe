@@ -55,6 +55,9 @@
 .hrg-kicker > span { width:8px; height:8px; border:1px solid currentColor; transform:rotate(45deg); flex:none; }
 .hrg-hero h1 { margin:23px 0 20px; font:400 clamp(3rem,5.75vw,6.15rem)/.91 var(--hrg-display); letter-spacing:-.045em; text-wrap:balance; }
 .hrg-hero h1 em { color:var(--hrg-mineral); font-weight:400; }
+.hrg-hero .hrg-button-primary { font-weight:800; }
+.hrg-materials-heading { font-size:clamp(2.125rem,3.4vw,3.25rem); line-height:1.08; letter-spacing:-.045em; font-weight:800; max-width:14ch; }
+.hrg-materials-detail { color:var(--hrg-muted); font-size:1rem; }
 .hrg-hero-deck { font-weight:690; font-size:clamp(.95rem,1.55vw,1.2rem); }
 .hrg-hero-detail { color:var(--hrg-muted); max-width:43ch; margin:11px 0 25px; line-height:1.65; font-size:1rem; }
 .hrg-hero-shot { margin:0; min-width:0; }
@@ -107,6 +110,7 @@
   .hrg-hero-shot img { aspect-ratio:1.63; }
   .hrg-hero-detail { font-size:.92rem; margin:8px 0 16px; }
   .hrg-hero .hrg-button { min-height:45px; gap:.4rem; padding:0 10px; font-size:.77rem; }
+  .hrg-hero .hrg-button-primary { padding-inline:12px; }
   .hrg-spec-grid { padding-block:12px; }
   .hrg-spec-grid > div { padding-inline:8px; }
   .hrg-spec-grid dt { font-size:.57rem; letter-spacing:.03em; }

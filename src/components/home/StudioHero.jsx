@@ -12,7 +12,7 @@ export default function StudioHero({ afterHero }) {
             <p className="hrg-hero-deck">Design it. Visualize it. Price it. Build it.</p>
             <p className="hrg-hero-detail">Custom prefab homes, additions and ADUs. Start with your property, see a planning budget, and choose how much you want HRG to coordinate.</p>
             <div className="hrg-button-row">
-              <a href="#build" className="hrg-button hrg-button-primary">Build my project <ArrowUpRight size={17} aria-hidden="true" /></a>
+              <a href="#build" className="hrg-button hrg-button-primary">See what it could cost <ArrowUpRight size={17} aria-hidden="true" /></a>
               <a href="#portfolio" className="hrg-button hrg-button-outline">Explore our work <ArrowDown size={16} aria-hidden="true" /></a>
             </div>
           </div>

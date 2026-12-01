@@ -25,7 +25,7 @@ export default function Home() {
       <PBSectionNav home />
       <PBBuilderFlow />
       <PortfolioWalkthroughs />
-      <PBWhatWeHandle />
+      <PBWhatWeHandle home />
       <PBHowItWorks />
       <FaqSection />
     </div>
