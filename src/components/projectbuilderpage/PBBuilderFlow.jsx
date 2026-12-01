@@ -8,6 +8,7 @@ import PBStepSize from "./PBStepSize";
 import PBStepScopes from "./PBStepScopes";
 import PBStepProceed from "./PBStepProceed";
 import PBProjectCard from "./PBProjectCard";
+import PBPlanOptions, { PBFinishLink } from "./PBPlanOptions";
 import ValuePrompt from "@/components/projectbuilder/ValuePrompt";
 
 const CARD =
@@ -53,6 +54,12 @@ export default function PBBuilderFlow() {
       }
       return next;
     });
+
+  const setPackage = (mode) => setData((d) => ({
+    ...d,
+    materials: true,
+    site_work: mode === "turnkey",
+  }));
 
   const sf = Number(data.sf) || 0;
   const estimate = buildProject({
@@ -164,6 +171,8 @@ export default function PBBuilderFlow() {
             }
           />
 
+          {!submitted && <PBPlanOptions data={data} sf={sf} setPackage={setPackage} />}
+
           <div className="mt-10 space-y-8">
             {/* 01 · Property */}
             <div className={CARD}>
@@ -171,7 +180,7 @@ export default function PBBuilderFlow() {
             </div>
 
             {/* 02 · Size */}
-            <div className="pt-2">
+            <div id="project-size" className="scroll-mt-28 pt-2">
               <PBStepSize data={data} setField={setField} />
             </div>
 
@@ -201,6 +210,7 @@ export default function PBBuilderFlow() {
                       key={v}
                       type="button"
                       onClick={() => setField("plumbing", v)}
+                      aria-pressed={data.plumbing === v}
                       className={`flex-1 py-4 rounded-md border font-heading text-xl font-bold uppercase tracking-wide transition-colors ${
                         data.plumbing === v
                           ? "border-primary bg-primary text-primary-foreground"
@@ -228,9 +238,11 @@ export default function PBBuilderFlow() {
               </div>
             )}
 
+            {!submitted && <PBFinishLink />}
+
             {/* 05 · Your project (mobile / tablet) */}
             {!submitted && (
-              <div className="lg:hidden">
+              <div id="project-budget" className="scroll-mt-28 lg:hidden">
                 <PBProjectCard
                   data={data}
                   setField={setField}
@@ -258,7 +270,7 @@ export default function PBBuilderFlow() {
 
         {/* Sticky project card (desktop) */}
         <aside className="hidden lg:block">
-          <div className="sticky top-28">
+          <div className="sticky top-28 max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-xl">
             {!submitted && (
               <PBProjectCard
                 data={data}
@@ -273,18 +285,18 @@ export default function PBBuilderFlow() {
 
       {/* Sticky live budget bar (mobile) */}
       {sf >= PRICING.sfMin && !submitted && (
-        <div className="fixed bottom-0 inset-x-0 z-40 bg-card border-t border-border shadow-lg lg:hidden">
-          <div className="max-w-7xl mx-auto px-6 py-3 flex items-center justify-between">
-            <span className="text-xs font-bold uppercase tracking-[0.2em] text-foreground/50">
+        <div className="fixed bottom-0 inset-x-0 z-[41] bg-card border-t border-border pb-[env(safe-area-inset-bottom)] shadow-lg lg:hidden">
+          <div className="max-w-7xl mx-auto px-4 sm:px-6 py-2 flex items-center justify-between gap-3">
+            <span className="text-[10px] sm:text-xs font-bold uppercase tracking-wide text-foreground/65">
               Expected Project Budget
             </span>
-            <span className="flex items-center gap-5">
-              <span className="font-heading text-xl md:text-2xl font-bold text-primary">
+            <span className="flex shrink-0 items-center gap-3 sm:gap-5">
+              <span className="font-heading text-lg md:text-2xl font-bold tabular-nums text-primary">
                 {money(estimate.total)}
               </span>
               <a
-                href="#proceed"
-                className="text-xs font-bold uppercase tracking-wide text-primary hover:underline"
+                href="#project-budget"
+                className="inline-flex min-h-11 items-center text-xs font-bold uppercase tracking-wide text-primary hover:underline"
               >
                 View
               </a>

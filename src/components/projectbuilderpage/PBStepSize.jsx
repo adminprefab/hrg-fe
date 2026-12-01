@@ -34,8 +34,9 @@ export default function PBStepSize({ data, setField }) {
           ref={inputRef}
           onChange={(e) => setField("sf", clampSfInput(e.target.value, large))}
           inputMode="numeric"
+          aria-label="Project size in square feet"
           placeholder={large ? "3500" : "0"}
-          className="w-48 text-6xl md:text-7xl font-heading font-bold bg-transparent border-0 border-b-2 border-primary focus:outline-none py-1 text-foreground/30 placeholder:text-foreground/25"
+          className="w-48 max-w-[70%] min-w-0 text-6xl md:text-7xl font-heading font-bold bg-transparent border-0 border-b-2 border-primary focus:outline-none py-1 text-foreground placeholder:text-foreground/30"
         />
         <span className="text-sm font-bold uppercase tracking-[0.15em] text-foreground/50 pb-4">
           SQ. FT.
@@ -59,6 +60,7 @@ export default function PBStepSize({ data, setField }) {
       <div className={`mt-8 max-w-md transition-opacity ${sf >= PRICING.sfMin ? "" : "opacity-40"}`}>
         <input
           type="range"
+          aria-label="Adjust square footage"
           min={PRICING.sfMin}
           max={PRICING.sfMax}
           step={10}
@@ -90,6 +92,7 @@ export default function PBStepSize({ data, setField }) {
             key={size}
             type="button"
             onClick={() => choose(size)}
+            aria-pressed={!large && sf === size}
             className={`px-5 py-3 rounded-md border font-heading font-bold transition-colors ${
               !large && sf === size
                 ? "border-primary bg-primary text-primary-foreground"
@@ -102,6 +105,7 @@ export default function PBStepSize({ data, setField }) {
         <button
           type="button"
           onClick={chooseLarge}
+          aria-pressed={large}
           className={`px-5 py-3 rounded-md border font-heading font-bold transition-colors ${
             large
               ? "border-primary bg-primary text-primary-foreground"

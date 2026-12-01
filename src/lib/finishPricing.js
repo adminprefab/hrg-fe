@@ -7,7 +7,7 @@
 // as it is. The verified prices were drafted from HRG's Master Cost Calculator (middle
 // options together +$20/SF, top options +$50/SF, the gap between the $79 / $99 / $129
 // grades) and approved by HRG on 2026-10-22.
-import { ADD_ONS, COORDINATED_LOOKS, FINISH_CATEGORIES } from "./finishCatalogue";
+import { ADD_ONS, COORDINATED_LOOKS, FINISH_CATEGORIES } from "./finishCatalogue.js";
 
 export { ADD_ONS, COORDINATED_LOOKS, FINISH_CATEGORIES };
 

@@ -7,14 +7,14 @@ const ANCHOR_LINKS = [
   { label: "How It Works", href: "#how" },
 ];
 
-export default function PBSectionNav() {
+export default function PBSectionNav({ home = false }) {
   const linkClass =
     "text-xs font-bold uppercase tracking-[0.15em] text-foreground/60 hover:text-primary transition-colors";
 
   return (
-    <nav className="sticky top-[76px] z-30 bg-brand-cream">
+    <nav aria-label="On this page" className="hrg-section-nav">
       <div className="max-w-7xl mx-auto px-6 flex flex-wrap items-center justify-center gap-x-10 gap-y-2 py-4">
-        {ANCHOR_LINKS.map((l) => (
+        {(home ? [ANCHOR_LINKS[1], { label: "Portfolio", href: "#portfolio" }, ANCHOR_LINKS[0], ANCHOR_LINKS[2]] : ANCHOR_LINKS).map((l) => (
           <a key={l.label} href={l.href} className={linkClass}>
             {l.label}
           </a>

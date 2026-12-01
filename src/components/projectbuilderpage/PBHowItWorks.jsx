@@ -42,7 +42,8 @@ export default function PBHowItWorks() {
         >
           <img
             src={CRANE_IMG}
-            alt="Prefabricated building sections being set on site by crane"
+            alt="Prefabricated building sections on the factory floor"
+            loading="lazy"
             className="w-full h-full object-cover"
           />
         </motion.div>
@@ -53,8 +54,8 @@ export default function PBHowItWorks() {
             Built off-site. <em className="font-serif italic">Assembled on yours.</em>
           </AnimatedHeading>
           <p className="mt-4 text-foreground/60 leading-relaxed">
-            HRG pairs prefabricated building materials with a conventional on-site assembly process,
-            so your structure meets local code and fits your property.
+            HRG coordinates design, permitting, materials and delivery based on your scope.
+            Your licensed contractor handles on-site construction under a separate agreement.
           </p>
 
           <div className="mt-8 space-y-6">

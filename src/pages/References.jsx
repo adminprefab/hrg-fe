@@ -1,6 +1,7 @@
 import React from "react";
 import { Phone } from "lucide-react";
 import PageHero from "@/components/shared/PageHero";
+import PortfolioWalkthroughs from "@/components/portfolio/PortfolioWalkthroughs";
 import CTASection from "@/components/shared/CTASection";
 import {
   ADU_PHOTOS,
@@ -57,6 +58,8 @@ export default function References() {
         </dl>
         <p className="mt-4 text-sm text-foreground/65">The portfolio includes conventional construction and prefab project work. HRG is not the general contractor.</p>
       </section>
+
+      <PortfolioWalkthroughs showReferenceLink={false} />
 
       <section className="bg-secondary/40 py-14 md:py-20">
         <div className="max-w-6xl mx-auto px-4 sm:px-6">

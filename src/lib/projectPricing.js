@@ -1,7 +1,7 @@
 // HRG Project Builder — pricing variables.
 // All customer-facing pricing is derived from these values. Change them here;
 // the calculator and value prompt update automatically.
-import { finishLines, priceRange } from "./finishPricing";
+import { finishLines, priceRange } from "./finishPricing.js";
 
 export const PRICING = {
   materialsRate: 100, // $/SF for prefabricated materials

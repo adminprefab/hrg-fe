@@ -126,10 +126,10 @@ export default function PBProjectCard({ data, setField, estimate, sf }) {
         <span className="block text-[10px] font-bold uppercase tracking-[0.2em] text-primary">
           Expected Project Budget
         </span>
-        <span className="block mt-2 font-heading text-4xl md:text-5xl font-bold">
+        <span role="status" className="block mt-2 font-heading text-4xl md:text-5xl font-bold tabular-nums">
           {money(estimate.total)}
         </span>
-        <p className="mt-1.5 text-xs text-foreground/50">{helper}</p>
+        <p className="mt-1.5 text-xs text-foreground/65">{helper}</p>
         <p className="mt-1.5 text-xs font-semibold text-foreground/60">{BALLPARK_NOTE}</p>
         <a
           href="#proceed"

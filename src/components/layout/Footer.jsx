@@ -1,5 +1,6 @@
 import React from "react";
 import { Link } from "react-router-dom";
+import BrandMark from "./BrandMark";
 
 const SITE_LINKS = [
   { label: "Planning guides", to: "/guides" },
@@ -16,6 +17,7 @@ const SITE_LINKS = [
   { label: "Financing", to: "/financing" },
   { label: "Why HRG", to: "/why-hrg" },
   { label: "Our Work", to: "/references" },
+  { label: "Project Builder", to: "/project-builder" },
   { label: "Contact", to: "/contact" },
 ];
 
@@ -27,10 +29,10 @@ const CONTACTS = [
 
 export default function Footer() {
   return (
-    <footer className="bg-brand-dark text-white/70">
+    <footer className="hrg-footer bg-brand-dark text-white/70">
       <div className="max-w-7xl mx-auto px-6 py-16 md:py-20 grid sm:grid-cols-2 lg:grid-cols-5 gap-10">
         <div>
-          <img src="/assets/logo-02-sm.png" alt="HRG Prefab" className="h-12 w-auto object-contain mb-4" />
+          <Link to="/" className="inline-flex mb-5 text-white" aria-label="HRG Prefab home"><BrandMark /></Link>
           <p className="text-sm leading-relaxed max-w-xs">
             Prefab additions &amp; ADUs, engineered off-site and assembled on your property.
           </p>

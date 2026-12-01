@@ -44,6 +44,7 @@ function Choice({ label, name, value, options, onSelect }) {
             key={o.value}
             type="button"
             onClick={() => onSelect(name, o.value)}
+            aria-pressed={value === o.value}
             className={`px-4 py-3.5 rounded-md border text-sm font-semibold transition-colors ${
               value === o.value
                 ? "border-primary bg-primary text-primary-foreground"
@@ -79,7 +80,7 @@ export default function PBStepProceed({ data, setField, sf, estimate, onSubmit, 
 
   if (submitted) {
     return (
-      <div className="rounded-lg border border-border bg-card p-8 md:p-12 text-center">
+      <div role="status" className="rounded-lg border border-border bg-card p-8 md:p-12 text-center">
         <h3 className="font-heading text-3xl md:text-4xl font-bold text-balance">
           Your project is <em className="font-serif italic">in review.</em>
         </h3>
@@ -116,7 +117,7 @@ export default function PBStepProceed({ data, setField, sf, estimate, onSubmit, 
     }
     if (!sizeValid) {
       setContactError(true);
-      document.getElementById("build")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      document.getElementById("project-size")?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
     if (!contactValid) {
@@ -230,7 +231,7 @@ export default function PBStepProceed({ data, setField, sf, estimate, onSubmit, 
           type="file"
           accept={PLAN_FILE_TYPES}
           onChange={(e) => setField("plans_file", e.target.files?.[0] || null)}
-          className="text-sm text-foreground/60 file:mr-3 file:rounded-md file:border-0 file:bg-primary file:text-primary-foreground file:px-4 file:py-2.5 file:font-semibold"
+          className="max-w-full text-sm text-foreground/60 file:mr-3 file:rounded-md file:border-0 file:bg-primary file:text-primary-foreground file:px-4 file:py-2.5 file:font-semibold"
         />
         <span className="block mt-1.5 text-xs text-foreground/50">
           Optional. Survey, drawings, photos, PDFs, Word or CAD files.
@@ -238,21 +239,21 @@ export default function PBStepProceed({ data, setField, sf, estimate, onSubmit, 
       </label>
 
       {contactError && !addressValid && (
-        <p className="mt-6 text-sm font-semibold text-destructive">
+        <p role="alert" className="mt-6 text-sm font-semibold text-destructive">
           Please add the property address (or city and ZIP) in step 01 so we can review your project.
         </p>
       )}
       {contactError && addressValid && !sizeValid && (
-        <p className="mt-6 text-sm font-semibold text-destructive">
+        <p role="alert" className="mt-6 text-sm font-semibold text-destructive">
           Please add your project size in step 02 (at least {PRICING.sfMin} SF) so we can review your project.
         </p>
       )}
       {contactError && addressValid && sizeValid && !contactValid && (
-        <p className="mt-6 text-sm font-semibold text-destructive">
+        <p role="alert" className="mt-6 text-sm font-semibold text-destructive">
           Please add your name, email and a 10-digit phone number so we can schedule your project review.
         </p>
       )}
-      {error && <p className="mt-6 text-sm font-semibold text-destructive">{error}</p>}
+      {error && <p role="alert" className="mt-6 text-sm font-semibold text-destructive">{error}</p>}
 
       <button
         type="button"
