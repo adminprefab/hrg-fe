@@ -411,6 +411,23 @@ section[id],main[id]{scroll-margin-top:60px}
 .hp{position:absolute!important;left:-10000px!important;width:1px;height:1px;overflow:hidden}
 @media (prefers-color-scheme:dark){:root:not([data-theme="light"]) .logo-l{display:none}:root:not([data-theme="light"]) .logo-d{display:block}}
 :root[data-theme="dark"] .logo-l{display:none}:root[data-theme="dark"] .logo-d{display:block}
+
+/* Match the HRG Prefab palette without changing the separately branded remodel host. */
+html:not(.remodel) {
+  --navy:#17211d; --navy-2:#28322d; --gold:#285347; --gold-ink:#285347;
+  --gold-soft:#e0ebe3; --btn:#285347; --bg:#f5f4ed; --line:#d0d5cc;
+  --display:Georgia,"Times New Roman",serif; --body:system-ui,-apple-system,sans-serif;
+}
+@media (prefers-color-scheme:dark) {
+  html:not(.remodel):not([data-theme="light"]) {
+    --gold:#afc9b8; --gold-ink:#c3d9cb; --gold-soft:#293730; --bg:#1b221f; --line:#48594f;
+  }
+}
+html:not(.remodel)[data-theme="dark"] {
+  --gold:#afc9b8; --gold-ink:#c3d9cb; --gold-soft:#293730; --bg:#1b221f; --line:#48594f;
+}
+html:not(.remodel) .mast {background:#17211d radial-gradient(120% 140% at 85% 0%,#344d40 0%,#17211d 58%)}
+html:not(.remodel) :is(.m-eye,.m-steps b,.foot h4,.foot a:hover) {color:#b8d2c3}
 </style>
 <!-- Meta Pixel Code -->
 <script>

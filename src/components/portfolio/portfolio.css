@@ -1,19 +1,19 @@
-.hrg-tours { padding: clamp(3.5rem, 8vw, 7rem) 0; background: #191c17; color: #faf8ef; scroll-margin-top: 6.5rem; }
+.hrg-tours { padding: clamp(3.5rem, 8vw, 7rem) 0; background: #17211d; color: #f5f4ed; scroll-margin-top: 6.5rem; }
 .hrg-tours__inner { width: min(100% - 2rem, 76rem); margin-inline: auto; }
 .hrg-tours__header { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 1.2rem 2rem; }
-.hrg-tours__eyebrow, .hrg-tours__kind { color: #d8db9c; font-size: .72rem; font-weight: 650; letter-spacing: .11em; text-transform: uppercase; }
+.hrg-tours__eyebrow, .hrg-tours__kind { color: #b5cebd; font-size: .72rem; font-weight: 650; letter-spacing: .11em; text-transform: uppercase; }
 .hrg-tours__eyebrow, .hrg-tours__link { display: inline-flex; align-items: center; gap: .45rem; }
-.hrg-tours__header h2 { font-size: clamp(2.6rem, 7vw, 6rem); letter-spacing: -.065em; font-weight: 550; line-height: 1; margin-block: .6rem .8rem; }
-.hrg-tours__header p:last-child, .hrg-tours__description p:not(.hrg-tours__kind) { color: #deded1; }
-.hrg-tours__link { color: #faf8ef; text-decoration: underline; text-underline-offset: .28em; min-height: 44px; }
+.hrg-tours__header h2 { font-family:var(--hrg-display); font-size: clamp(2.6rem, 7vw, 6rem); letter-spacing: -.045em; font-weight: 400; line-height: 1; margin-block: .6rem .8rem; }
+.hrg-tours__header p:last-child, .hrg-tours__description p:not(.hrg-tours__kind) { color: #d3ddd5; }
+.hrg-tours__link { color: #f5f4ed; text-decoration: underline; text-underline-offset: .28em; min-height: 44px; }
 .hrg-tours__choices { display: flex; flex-wrap: wrap; gap: .45rem; padding-block: 1.8rem .8rem; }
-.hrg-tours button { min-height: 44px; color: #faf8ef; }
-.hrg-tours__choices button { display: inline-flex; align-items: center; gap: .4rem; border: 1px solid #6e7160; border-radius: 999px; padding: .35rem .9rem; font-size: .86rem; }
-.hrg-tours__choices button:hover, .hrg-tours__controls button:hover { background: #36392f; }
-.hrg-tours__choices button[aria-pressed="true"] { background: #eef0b3; border-color: #eef0b3; color: #252719; font-weight: 700; }
-.hrg-tours button:focus-visible, .hrg-tours a:focus-visible { outline: 2px solid #eef0b3; outline-offset: 4px; }
-.hrg-tours__frame { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr); border-radius: 1.15rem; overflow: hidden; border: 1px solid #525747; background: #262a22; }
-.hrg-tours__shot, .hrg-tours__scene { margin: 0; background: #2e332a; min-width: 0; }
+.hrg-tours button { min-height: 44px; color: #f5f4ed; }
+.hrg-tours__choices button { display: inline-flex; align-items: center; gap: .4rem; border: 1px solid #65746b; border-radius: 999px; padding: .35rem .9rem; font-size: .86rem; }
+.hrg-tours__choices button:hover, .hrg-tours__controls button:hover { background: #334039; }
+.hrg-tours__choices button[aria-pressed="true"] { background: #c3d9cb; border-color: #c3d9cb; color: #1d2822; font-weight: 700; }
+.hrg-tours button:focus-visible, .hrg-tours a:focus-visible { outline: 2px solid #c3d9cb; outline-offset: 4px; }
+.hrg-tours__frame { display: grid; grid-template-columns: minmax(0, 2.35fr) minmax(0, 1fr); border-radius: 1.15rem; overflow: hidden; border: 1px solid #4f6056; background: #222e28; }
+.hrg-tours__shot, .hrg-tours__scene { margin: 0; background: #293730; min-width: 0; }
 .hrg-tours__shot img { display: block; width: 100%; aspect-ratio: 16 / 10; object-fit: cover; }
 .hrg-tours__scene { position: relative; min-height: 20rem; height: 100%; }
 .hrg-tours__scene canvas { display: block; width: 100%; height: 100%; }
@@ -24,12 +24,12 @@
 .hrg-tours__description .hrg-tours__kind, .hrg-tours__description .hrg-tours__counter { font-size: .72rem; }
 .hrg-tours__counter { font-variant-numeric: tabular-nums; letter-spacing: .08em; }
 .hrg-tours__controls { display: flex; gap: .5rem; margin-top: .3rem; }
-.hrg-tours__controls button { display: grid; place-items: center; width: 44px; border: 1px solid #6e7160; border-radius: 50%; }
+.hrg-tours__controls button { display: grid; place-items: center; width: 44px; border: 1px solid #65746b; border-radius: 50%; }
 .hrg-tours__loading { min-height: 20rem; padding: 1rem; }
 @media (max-width: 730px) {
   .hrg-tours__frame { grid-template-columns: minmax(0, 1fr); }
   .hrg-tours__scene { min-height: 17rem; height: 17rem; }
 }
 .hrg-tours__scene canvas, .hrg-tours__fallback { position: absolute; inset: 0; }
-.hrg-tours__fallback { z-index: 1; background: #2e332a; }
+.hrg-tours__fallback { z-index: 1; background: #293730; }
 .hrg-tours__controls button:disabled { opacity: .5; cursor: not-allowed; }
