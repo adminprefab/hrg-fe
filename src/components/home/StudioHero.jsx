@@ -1,7 +1,7 @@
 import React from "react";
 import { ArrowUpRight, ArrowDown } from "lucide-react";
 
-export default function StudioHero() {
+export default function StudioHero({ afterHero }) {
   return (
     <>
       <section className="hrg-hero" aria-labelledby="hrg-home-title">
@@ -22,6 +22,7 @@ export default function StudioHero() {
           </figure>
         </div>
       </section>
+      {afterHero}
       <section aria-label="The HRG project model" className="hrg-specs">
         <dl className="hrg-wrap hrg-spec-grid">
           <div><dt>Materials baseline</dt><dd>$100 <small>/ sq ft</small></dd></div>

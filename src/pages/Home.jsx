@@ -11,13 +11,12 @@ import FaqSection from "@/components/home/FaqSection";
 export default function Home() {
   return (
     <div className="hrg-home bg-background">
-      <StudioHero />
+      <StudioHero afterHero={<PublicationCarousel />} />
       <PBSectionNav home />
       <PBBuilderFlow />
       <PortfolioWalkthroughs />
       <PBWhatWeHandle />
       <PBHowItWorks />
-      <PublicationCarousel />
       <FaqSection />
     </div>
   );
