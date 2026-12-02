@@ -104,13 +104,33 @@
   .hrg-nav-actions { gap:7px; }
   .hrg-header-cta { padding:0 8px; gap:4px; font-size:.72rem; }
   .hrg-header-cta svg { width:12px; }
-  .hrg-hero { padding:29px 0 20px; }
-  .hrg-hero-grid { grid-template-columns:1fr; gap:22px; }
+  /* Match the Project Builder's full-bleed photo on phones without changing the desktop split hero. */
+  .hrg-hero {
+    position:relative; isolation:isolate; overflow:hidden;
+    padding:50px 0 66px; color:#fffdf7; background:#202a26;
+  }
+  .hrg-hero-grid { display:block; }
+  .hrg-hero-copy { position:relative; z-index:1; }
+  .hrg-hero-shot { position:absolute; inset:0; pointer-events:none; }
+  .hrg-hero-shot img { width:100%; height:100%; aspect-ratio:auto; object-position:61% 52%; }
+  .hrg-hero-shot::after {
+    content:""; position:absolute; inset:0;
+    background:linear-gradient(105deg,rgba(15,22,20,.77),rgba(15,22,20,.32)),
+      linear-gradient(180deg,rgba(13,22,21,.31),rgba(13,22,21,.18) 60%,rgba(13,22,21,.48));
+  }
+  .hrg-hero-shot figcaption {
+    position:absolute; z-index:1; left:18px; right:18px; bottom:18px;
+    margin:0; color:#f1f2ec;
+  }
+  .hrg-hero .hrg-kicker, .hrg-hero h1 em { color:#d0e3d7; }
   .hrg-hero h1 { margin:12px 0 14px; font-size:clamp(2.6rem,9.25vw,4rem); max-width:16ch; }
-  .hrg-hero-shot img { aspect-ratio:1.63; }
-  .hrg-hero-detail { font-size:.92rem; margin:8px 0 16px; }
+  .hrg-hero-detail { color:#f7f7f1; font-size:.92rem; margin:8px 0 16px; }
   .hrg-hero .hrg-button { min-height:45px; gap:.4rem; padding:0 10px; font-size:.77rem; }
-  .hrg-hero .hrg-button-primary { padding-inline:12px; }
+  .hrg-hero .hrg-button-primary { padding-inline:12px; background:#285347; color:#fffdf7; }
+  .hrg-hero .hrg-button-primary:hover { background:#326a59; }
+  .hrg-hero .hrg-button-outline { border-color:#dae3db; color:#fffdf7; background:#19242082; }
+  .hrg-hero .hrg-button-outline:hover { background:#192420; }
+  .hrg-home .hrg-hero :focus-visible { outline-color:#f1f7ee; }
   .hrg-spec-grid { padding-block:12px; }
   .hrg-spec-grid > div { padding-inline:8px; }
   .hrg-spec-grid dt { font-size:.57rem; letter-spacing:.03em; }
