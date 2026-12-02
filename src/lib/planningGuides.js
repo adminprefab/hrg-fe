@@ -4,9 +4,15 @@ export const planningGuides = [
   {
     "slug": "prefab-adu-cost",
     "title": "What does a prefab ADU cost all in?",
-    "description": "Price an 800 sq. ft. prefab ADU kit with delivery, then work out what foundation, utility hookups, unloading and assembly add to the budget for your lot.",
+    "description": "Planning a backyard house, guest house or ADU? Compare 400, 500, 800 and 1,200 sq. ft. materials-and-delivery budgets, then see what permits, hookups and construction add.",
     "intro": "For an 800 sq. ft. ADU, HRG’s materials planning rate puts the panel package at $80,000 and delivery at $17,600. To work out the all-in cost for your lot, add the design and permit scope plus a contractor’s price for the on-site work.",
-    "dateModified": "2026-11-23",
+    "dateModified": "2026-12-02",
+    "budgetRows": [
+      [400, "$40,000", "$8,800", "$48,800"],
+      [500, "$50,000", "$11,000", "$61,000"],
+      [800, "$80,000", "$17,600", "$97,600"],
+      [1200, "$120,000", "$26,400", "$146,400"]
+    ],
     "sections": [
       [
         "Start with the same scope",
@@ -16,10 +22,9 @@ export const planningGuides = [
         ]
       ],
       [
-        "HRG materials and delivery: three planning examples",
+        "How the materials and delivery examples are calculated",
         [
           "At the current $100 per square foot materials planning rate, delivery calculated at 22% adds $22 per square foot. Materials plus delivery therefore total $122 per square foot before other project costs.",
-          "500 square feet: $50,000 materials + $11,000 delivery = $61,000. 800 square feet: $80,000 + $17,600 = $97,600. 1,200 square feet: $120,000 + $26,400 = $146,400. These are arithmetic examples, not installed quotes or a final materials specification.",
           "Design, approvals, site preparation, foundation, utilities, assembly, selected upgrades and other property requirements must still be accounted for. Confirm package contents, delivery access and unloading responsibilities in writing before ordering."
         ]
       ],
@@ -138,6 +143,25 @@ export const planningGuides = [
           "A website checklist is a planning aid, not a property approval. Feasibility, engineering and local review determine the final scope. HRG supplies prefab systems and coordination services; your hired contractor handles construction under their agreement."
         ]
       ]
+    ]
+  },
+  {
+    slug: "san-diego-backyard-home-planning",
+    title: "Can I build a backyard home in San Diego?",
+    description: "Start planning a backyard home or ADU in the City of San Diego. Check jurisdiction, permits, slope, utilities and delivery before comparing plans or prices.",
+    intro: "Start with your address and intended use. A small second home for family, a rental and a backyard office raise different questions. Confirm which agency reviews your property before you choose a plan.",
+    datePublished: "2026-12-02",
+    dateModified: "2026-12-02",
+    sourceNote: "Official City of San Diego resources, reviewed December 2, 2026. Confirm the latest rules for your property directly with the permitting authority.",
+    sources: [
+      ["City of San Diego: ADU and JADU permit guidance (Information Bulletin 400)", "https://www.sandiego.gov/development-services/forms-publications/information-bulletins/400"],
+      ["City of San Diego: Building permit", "https://www.sandiego.gov/development-services/permits/building-permit"]
+    ],
+    sections: [
+      ["Is my property in the City of San Diego?", ["A San Diego mailing address does not by itself tell you who issues your permit. Check whether your lot is in the City of San Diego, another city, or unincorporated San Diego County. This guide points to City of San Diego resources, not countywide rules."]],
+      ["What should I check before choosing a floor plan?", ["Mark the existing home, potential backyard building area, slope and utility connection points on a sketch or survey. Note the narrowest driveway or gate and whether a delivery truck and installation crew can reach the site.", "If it is for a parent or long-term guest, think through entry steps, bathroom access and whether the space needs its own kitchen. Ask the permitting authority which rules apply to the intended use before ordering."]],
+      ["What does a backyard home actually cost?", ["Ask for separate amounts for materials and freight, design and engineering, city fees, foundation, utilities and the contractor’s site work and assembly. A price for panels is not an installed price. Get written bids on the same scope after the site and plan assumptions are established."]],
+      ["What can HRG help with?", ["The free Project Builder provides a planning estimate and conceptual preview, not a site approval. For an agreed scope, HRG can coordinate planning, design, engineering, permitting and prefab delivery. The owner hires a licensed contractor separately for site work and construction."]]
     ]
   },
   ...competitiveGuides

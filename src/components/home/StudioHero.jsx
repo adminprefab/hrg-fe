@@ -11,7 +11,7 @@ export default function StudioHero({ afterHero }) {
             <p className="hrg-kicker"><span />THE PREFAB BUILDING SYSTEM</p>
             <h1 id="hrg-home-title">America’s turnkey <em>prefab</em> building solution.</h1>
             <p className="hrg-hero-deck">Design it. Visualize it. Build it.</p>
-            <p className="hrg-hero-detail">Configure your future home, explore a free conceptual 3D preview, and see what it could cost to build.</p>
+            <p className="hrg-hero-detail">Plan a backyard home for family, a guest house, or an addition. Explore a free conceptual 3D preview and see what your project could cost.</p>
             <div className="hrg-button-row">
               <a href="#build" className="hrg-button hrg-button-primary">See what it could cost <ArrowUpRight size={17} aria-hidden="true" /></a>
               <a href="#portfolio" className="hrg-button hrg-button-outline">Explore our work <ArrowDown size={16} aria-hidden="true" /></a>
@@ -29,7 +29,7 @@ export default function StudioHero({ afterHero }) {
       {afterHero}
       <section aria-label="The HRG project model" className="hrg-specs">
         <dl className="hrg-wrap hrg-spec-grid">
-          <div><dt>Materials baseline</dt><dd>$100 <small>/ sq ft</small></dd></div>
+          <div><dt>Prefab materials only · delivery separate</dt><dd>$100 <small>/ sq ft</small></dd></div>
           <div><dt>Two ways to work</dt><dd>Materials or coordinated</dd></div>
           <div><dt>Built on your property</dt><dd>Licensed contractor assembly</dd></div>
         </dl>

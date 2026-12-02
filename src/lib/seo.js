@@ -2,7 +2,7 @@ import { planningGuides } from './planningGuides';
 import { buildCollections } from './collectionData';
 export const SITE_URL = 'https://www.hrgprefab.com';
 const rows = [
-  ['/', 'Prefab ADUs, Additions & Building Materials', 'Plan your prefab ADU or addition with HRG Prefab. Explore floor plans, compare materials-only and coordinated project scopes, and estimate your budget.'],
+  ['/', 'Prefab ADUs, Additions & Building Materials', 'Plan a backyard home, guest house, prefab ADU or addition with HRG Prefab. Compare materials and site costs, explore floor plans and preview your project in 3D.'],
   ['/about', 'About HRG Prefab & The Home Remodel Group', 'HRG Prefab is the prefab division of The Home Remodel Group. Learn about our panelized materials, project coordination and homeowner-hired contractor model.'],
   ['/services', 'Prefab ADU Design, Permits & Materials', 'Explore HRG services for detached ADUs and additions, from feasibility and design to permitting, prefab materials and installation coordination.'],
   ['/projects', 'Prefab ADU & Addition Projects', 'Explore HRG prefab project examples and design ideas for backyard living spaces and additions. Start planning what fits your property.'],

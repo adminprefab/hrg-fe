@@ -18,7 +18,10 @@ export default function Home() {
               <h2 id="hrg-start-title">Not sure where to start?</h2>
               <p>See what happens at each step, from checking what fits on your property to building it.</p>
             </div>
-            <Link className="hrg-button hrg-button-primary hrg-start-link" to="/how-it-works">See how it works</Link>
+            <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
+              <Link className="hrg-button hrg-button-primary hrg-start-link" to="/how-it-works">See how it works</Link>
+              <Link className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4" to="/guides/prefab-adu-cost">What does a backyard home cost?</Link>
+            </div>
           </div>
         </section>
       } />

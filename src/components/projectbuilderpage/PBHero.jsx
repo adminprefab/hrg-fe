@@ -1,4 +1,5 @@
 import React from "react";
+import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
 
@@ -36,8 +37,8 @@ export default function PBHero() {
           transition={{ duration: 0.8, delay: 0.1, ease: [0.22, 1, 0.36, 1] }}
           className="font-heading text-4xl md:text-5xl lg:text-6xl font-normal leading-[1.05] max-w-3xl text-balance"
         >
-          Your building.{" "}
-          <em className="font-serif italic">$100 a square foot.</em>
+          Budget your backyard home.{" "}
+          <em className="font-serif italic">See the full picture.</em>
         </motion.h1>
 
         <motion.p
@@ -46,8 +47,7 @@ export default function PBHero() {
           transition={{ duration: 0.7, delay: 0.3 }}
           className="mt-6 text-lg text-white/75 leading-relaxed max-w-2xl"
         >
-          HRG prefabricated building materials are $100 per square foot. Add land development or
-          site work and assembly only if you need them, and see every price in real time.
+          HRG’s prefab materials planning rate is $100 per square foot, before delivery or construction. See separate allowances for design, permits, foundation, utility hookups and on-site assembly.
         </motion.p>
 
         <motion.div
@@ -63,7 +63,10 @@ export default function PBHero() {
             Start with my property
             <ArrowRight className="w-4 h-4" />
           </a>
-          <span className="text-sm text-white/60">About 2 minutes. No account required.</span>
+          <Link className="inline-flex min-h-11 items-center font-semibold text-white underline underline-offset-4" to="/guides/prefab-adu-cost">
+            Read the backyard home cost guide
+          </Link>
+          <span className="text-sm text-white/75">About 2 minutes. No account required.</span>
         </motion.div>
 
         <motion.nav
