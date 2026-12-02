@@ -9,8 +9,22 @@ import PBStepScopes from "./PBStepScopes";
 import PBStepProceed from "./PBStepProceed";
 import PBProjectCard from "./PBProjectCard";
 import PBPlanOptions, { PBFinishLink } from "./PBPlanOptions";
-import PBVirtualBuild, { conceptDetails, defaultConcept } from "./PBVirtualBuild";
+import PBVirtualBuild, { conceptDetails, defaultConcept, CONFIGURATIONS, STYLES, FINISHES } from "./PBVirtualBuild";
 import ValuePrompt from "@/components/projectbuilder/ValuePrompt";
+
+function conceptLeadFields(concept, plumbing, previewOpened) {
+  if (!previewOpened) return {};
+  const label = (list, value) => list.find(([key]) => key === value)?.[1];
+  return {
+    model_selection: label(CONFIGURATIONS, concept.configuration),
+    bedrooms: concept.bedrooms,
+    bathrooms: plumbing === "No" ? 0 : concept.bathrooms,
+    stories: concept.stories,
+    architecture: label(STYLES, concept.style),
+    finish_selections: label(FINISHES, concept.finish),
+    special_requests: conceptDetails(concept, plumbing),
+  };
+}
 
 const CARD =
   "rounded-xl bg-card border border-border/70 shadow-[0_10px_40px_rgba(0,0,0,0.05)] p-6 md:p-10";
@@ -117,6 +131,7 @@ export default function PBBuilderFlow() {
         timeline: data.timeline || undefined,
         plans_file_url: plans_file_url || undefined,
         lead_flow: "Project Builder Page",
+        ...conceptLeadFields(concept, data.plumbing, previewOpened),
       }, landDev.entityNew);
       await sendLeadEmail({
         full_name: data.full_name.trim(),
