@@ -1,11 +1,11 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { ADU_PHOTOS } from "@/lib/references";
+import { ADU_EXAMPLES } from "@/lib/references";
 
-const portfolioPhotos = [1, 2, 0, 3, 4, 6, 5].map(index => ADU_PHOTOS[index]);
+const portfolioPhotos = [1, 2, 0, 3, 4, 6, 5].map(index => ADU_EXAMPLES[index]);
 
-// A short look at HRG's finished work for the catalogue pages, linking to /references.
+// A short look at project photos and concepts for the catalogue pages, linking to /references.
 export default function ReferencesStrip({ className = "" }) {
   return (
     <section className={className} aria-labelledby="references-strip">
@@ -15,7 +15,7 @@ export default function ReferencesStrip({ className = "" }) {
             Our project portfolio
           </h2>
           <p className="mt-1 text-foreground/65">
-            Explore ADUs, backyard studios and on-site prefab assembly.
+            Explore ADUs, backyard studios and prefab home concepts.
           </p>
         </div>
         <Link
@@ -30,7 +30,9 @@ export default function ReferencesStrip({ className = "" }) {
         {portfolioPhotos.map((p) => (
           <Link key={p.img} to="/references" className="snap-start shrink-0 w-[70%] sm:w-auto rounded-lg overflow-hidden border border-border bg-card">
             <img src={p.img} alt={p.caption} loading="lazy" decoding="async" className="w-full aspect-[4/3] object-cover" />
-            <span className="block px-3 py-2 text-xs text-foreground/65">{p.caption}</span>
+            <span className="block px-3 py-2.5 text-sm font-semibold">{p.caption}
+              {p.concept && <span className="mt-1 block text-xs font-normal text-primary">Concept render</span>}
+            </span>
           </Link>
         ))}
       </div>

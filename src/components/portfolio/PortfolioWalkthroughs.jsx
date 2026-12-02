@@ -1,24 +1,17 @@
 import React, { lazy, Suspense, useState } from "react";
 import { ArrowDownRight, ArrowLeft, ArrowRight, Box } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ADU_PHOTOS } from "@/lib/references";
+import { ADU_EXAMPLES } from "@/lib/references";
 import "./portfolio.css";
 
 const ConceptScene = lazy(() => import("./ConceptScene"));
 const tours = [
   {
     name: "Backyard living",
-    kind: "ADU photo tour · Multiple projects",
-    stops: [
-      [ADU_PHOTOS[2], "Vertical siding and a cedar entry give this smaller structure its own character."],
-      [ADU_PHOTOS[1], "The covered deck extends the living area outdoors. Full-width glazing keeps the interior connected to the deck."],
-      [ADU_PHOTOS[0], "A direct walkway connects this detached ADU with the pool and patio."],
-      [ADU_PHOTOS[3], "High windows bring daylight into the studio while keeping lower walls available for furniture."],
-      [ADU_PHOTOS[5], "A look at the shell and openings before the finish work was completed."],
-    ],
+    stops: [2, 1, 0, 3, 5, 6, 4].map(index => ADU_EXAMPLES[index]),
   },
-
 ];
+
 export default function PortfolioWalkthroughs({ showReferenceLink = true }) {
   const [tour, setTour] = useState(0);
   const [stop, setStop] = useState(0);
@@ -49,14 +42,14 @@ export default function PortfolioWalkthroughs({ showReferenceLink = true }) {
         {active ? (
           <div className="hrg-tours__frame">
             <figure className="hrg-tours__shot">
-              <img src={current[0].img} alt={current[0].caption} loading="lazy" decoding="async" />
+              <img src={current.img} alt={current.caption} loading="lazy" decoding="async" />
             </figure>
             <div className="hrg-tours__description">
-              <p className="hrg-tours__kind">{active.kind}</p>
               <div aria-live="polite" aria-atomic="true">
+                <p className="hrg-tours__kind">{current.concept ? "Concept render · Illustrative design" : "Project photo"}</p>
                 <p className="hrg-tours__counter">{String(stop + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</p>
-                <h3>{current[0].caption}</h3>
-                <p>{current[1]}</p>
+                <h3>{current.caption}</h3>
+                <p>{current.description}</p>
               </div>
               <div className="hrg-tours__controls" role="group" aria-label="Photo stops">
                 <button type="button" aria-label="Previous photo stop" onClick={() => step(-1)}><ArrowLeft size={20} aria-hidden="true" /></button>
