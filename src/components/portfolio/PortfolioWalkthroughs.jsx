@@ -1,14 +1,14 @@
 import React, { lazy, Suspense, useState } from "react";
 import { ArrowDownRight, ArrowLeft, ArrowRight, Box } from "lucide-react";
 import { Link } from "react-router-dom";
-import { ADU_PHOTOS, ESTATE_PHOTOS } from "@/lib/references";
+import { ADU_PHOTOS } from "@/lib/references";
 import "./portfolio.css";
 
 const ConceptScene = lazy(() => import("./ConceptScene"));
 const tours = [
   {
     name: "Backyard living",
-    kind: "Portfolio photo tour · Multiple projects",
+    kind: "ADU photo tour · Multiple projects",
     stops: [
       [ADU_PHOTOS[2], "Vertical siding and a cedar entry give this smaller structure its own character."],
       [ADU_PHOTOS[1], "The covered deck extends the living area outdoors. Full-width glazing keeps the interior connected to the deck."],
@@ -17,16 +17,7 @@ const tours = [
       [ADU_PHOTOS[5], "A look at the shell and openings before the finish work was completed."],
     ],
   },
-  {
-    name: "Beverly Hills estate",
-    kind: "Portfolio photo tour · Conventional construction",
-    stops: [
-      [ESTATE_PHOTOS[0], "Start at the motor court for a view of the estate’s front elevation and arched entrance."],
-      [ESTATE_PHOTOS[3], "At the rear, a terrace and outdoor kitchen connect the house to the garden."],
-      [ESTATE_PHOTOS[2], "The pool and spa sit alongside a covered colonnade."],
-      [ESTATE_PHOTOS[4], "From the lawn, see how the terrace, pool and house relate to each other."],
-    ],
-  },
+
 ];
 export default function PortfolioWalkthroughs({ showReferenceLink = true }) {
   const [tour, setTour] = useState(0);
@@ -44,7 +35,7 @@ export default function PortfolioWalkthroughs({ showReferenceLink = true }) {
           <div>
             <p className="hrg-tours__eyebrow"><ArrowDownRight size={15} aria-hidden="true" /> Our work</p>
             <h2>Look around.</h2>
-            <p>Tour existing project photos, explore a sample 3D concept, or start a free conceptual preview of your own home.</p>
+            <p>Explore ADUs and backyard studios, try a sample 3D concept, or start a free conceptual preview of your own home.</p>
           </div>
           <div className="flex flex-wrap gap-x-6 gap-y-1">
             <Link className="hrg-tours__link" to="/project-builder#virtual-build">Create my 3D preview <ArrowRight size={16} aria-hidden="true" /></Link>

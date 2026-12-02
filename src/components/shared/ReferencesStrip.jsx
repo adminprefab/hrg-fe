@@ -1,14 +1,9 @@
 import React from "react";
 import { Link } from "react-router-dom";
 import { ArrowRight } from "lucide-react";
-import { ADU_PHOTOS, ESTATE_PHOTOS, STATS } from "@/lib/references";
+import { ADU_PHOTOS } from "@/lib/references";
 
-const portfolioPhotos = [
-  ADU_PHOTOS[1], ESTATE_PHOTOS[2], ESTATE_PHOTOS[0],
-  ADU_PHOTOS[2], ESTATE_PHOTOS[3], ADU_PHOTOS[0],
-  ADU_PHOTOS[3], ESTATE_PHOTOS[4], ADU_PHOTOS[4],
-  ESTATE_PHOTOS[1], ADU_PHOTOS[6], ESTATE_PHOTOS[5], ADU_PHOTOS[5],
-];
+const portfolioPhotos = [1, 2, 0, 3, 4, 6, 5].map(index => ADU_PHOTOS[index]);
 
 // A short look at HRG's finished work for the catalogue pages, linking to /references.
 export default function ReferencesStrip({ className = "" }) {
@@ -20,7 +15,7 @@ export default function ReferencesStrip({ className = "" }) {
             Our project portfolio
           </h2>
           <p className="mt-1 text-foreground/65">
-            {STATS[0].stat} referenced projects · {STATS[1].stat} units across the portfolio · references you can call.
+            Explore ADUs, backyard studios and on-site prefab assembly.
           </p>
         </div>
         <Link
