@@ -15,7 +15,6 @@ export default function StudioHero({ afterHero }) {
           </div>
           <figure className="hrg-hero-shot hrg-hero-film">
             <HeroFilm />
-            <figcaption><span>01 / PANELIZED PREFAB</span><span>45-SECOND FILM</span></figcaption>
           </figure>
           <div className="hrg-hero-actions">
             <p className="hrg-hero-detail">Plan a backyard home for family, a guest house, or an addition. Explore a free conceptual 3D preview and see what your project could cost.</p>

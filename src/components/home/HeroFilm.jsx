@@ -1,4 +1,5 @@
 import React, { useEffect, useRef, useState } from "react";
+import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 
 const FILM_SRC = "/assets/hrg-hero-film.mp4";
 const MOTION_ALLOWED = "(prefers-reduced-motion: no-preference)";
@@ -112,32 +113,38 @@ export default function HeroFilm() {
   };
 
   return (
-    <div className="hrg-film" ref={boxRef}>
-      <video
-        ref={videoRef}
-        muted
-        autoPlay
-        loop
-        playsInline
-        preload="metadata"
-        poster="/assets/hrg-hero-film-poster.jpg"
-        width="1280"
-        height="720"
-        aria-label="HRG Prefab: how a backyard build comes together, 45 seconds"
-        onPlaying={() => setPlaying(true)}
-        onPause={() => setPlaying(false)}
-        onEnded={onEnded}
-      >
-        <source src={FILM_SRC} type="video/mp4" media={MOTION_ALLOWED} />
-      </video>
-      <div className="hrg-film-controls">
-        <button type="button" className="hrg-film-control" onClick={togglePlayback}>
-          {playing ? "Pause film" : "Play film"}
-        </button>
-        <button type="button" className="hrg-film-control" onClick={toggleSound}>
-          {withSound ? "Turn sound off" : "Turn sound on"}
-        </button>
+    <>
+      <div className="hrg-film" ref={boxRef}>
+        <video
+          ref={videoRef}
+          muted
+          autoPlay
+          loop
+          playsInline
+          preload="metadata"
+          poster="/assets/hrg-hero-film-poster.jpg"
+          width="1280"
+          height="720"
+          aria-label="HRG Prefab: how a backyard build comes together, 45 seconds"
+          onPlaying={() => setPlaying(true)}
+          onPause={() => setPlaying(false)}
+          onEnded={onEnded}
+        >
+          <source src={FILM_SRC} type="video/mp4" media={MOTION_ALLOWED} />
+        </video>
       </div>
-    </div>
+      <figcaption className="hrg-film-bar">
+        <span>45-SECOND FILM</span>
+        <div className="hrg-film-controls" role="group" aria-label="Film controls">
+          <button type="button" className="hrg-film-control" onClick={togglePlayback} aria-label={playing ? "Pause film" : "Play film"}>
+            {playing ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
+          </button>
+          <button type="button" className="hrg-film-control" onClick={toggleSound} aria-label={withSound ? "Turn sound off" : "Turn sound on"}>
+            {withSound ? <Volume2 size={17} aria-hidden="true" /> : <VolumeX size={17} aria-hidden="true" />}
+            <span>{withSound ? "Sound off" : "Sound on"}</span>
+          </button>
+        </div>
+      </figcaption>
+    </>
   );
 }
