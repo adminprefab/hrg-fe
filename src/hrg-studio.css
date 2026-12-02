@@ -140,19 +140,26 @@
   .hrg-button { transition:none; }
 }
 
-/* Hero film: 16:9 player in the hero figure, with a sound toggle. */
+/* Keep the film before the supporting copy on small screens. */
+.hrg-hero-grid:has(.hrg-hero-film) { row-gap:0; }
+.hrg-hero-grid:has(.hrg-hero-film) .hrg-hero-copy { grid-column:1; grid-row:1; align-self:end; }
+.hrg-hero-actions { grid-column:1; grid-row:2; align-self:start; }
+.hrg-hero-film { grid-column:2; grid-row:1 / span 2; }
 .hrg-film { position:relative; aspect-ratio:16 / 9; background:#e9eee7; overflow:hidden; border-radius:4px; }
 .hrg-film video { position:absolute; inset:0; width:100%; height:100%; display:block; object-fit:cover; }
-.hrg-film-sound {
-  position:absolute; right:12px; bottom:12px; min-height:44px; padding:0 16px; cursor:pointer;
+.hrg-film-controls { position:absolute; right:10px; bottom:10px; display:flex; gap:7px; }
+.hrg-film-control {
+  min-height:44px; padding:0 12px; cursor:pointer;
   border:1px solid #d0d5cc; border-radius:6px; background:var(--hrg-paper); color:var(--hrg-ink);
   font-family:inherit; font-weight:700; font-size:.82rem; line-height:1;
 }
-.hrg-film-sound:focus-visible { outline:2px solid var(--hrg-mineral); outline-offset:2px; }
+.hrg-film-control:focus-visible { outline:2px solid var(--hrg-mineral); outline-offset:2px; }
 @media (max-width: 700px) {
   /* On phones the film sits below the copy instead of behind it. */
-  .hrg-hero { padding:34px 0 30px; }
-  .hrg-hero-shot.hrg-hero-film { position:static; inset:auto; pointer-events:auto; margin-top:26px; }
+  .hrg-hero:has(.hrg-hero-film) { padding:22px 0 30px; }
+  .hrg-hero-shot.hrg-hero-film { position:static; inset:auto; pointer-events:auto; margin-top:16px; }
   .hrg-hero-shot.hrg-hero-film::after { content:none; }
-  .hrg-hero-shot.hrg-hero-film figcaption { position:static; margin-top:10px; }
+  .hrg-hero-shot.hrg-hero-film figcaption { position:static; margin-top:8px; }
+  .hrg-hero-actions { margin-top:14px; }
+  .hrg-film-control { font-size:.77rem; padding-inline:10px; }
 }
