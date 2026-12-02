@@ -1,4 +1,5 @@
 import { competitiveGuides } from './competitiveGuides';
+import { regionalGuides } from './regionalGuides';
 /** @type {Array<{slug:string,title:string,description:string,intro:string,sections:Array<[string,string[]]>,datePublished?:string,dateModified?:string,sources?:string[][]}>} */
 export const planningGuides = [
   {
@@ -164,5 +165,6 @@ export const planningGuides = [
       ["What can HRG help with?", ["The free Project Builder provides a planning estimate and conceptual preview, not a site approval. For an agreed scope, HRG can coordinate planning, design, engineering, permitting and prefab delivery. The owner hires a licensed contractor separately for site work and construction."]]
     ]
   },
+  ...regionalGuides,
   ...competitiveGuides
 ];

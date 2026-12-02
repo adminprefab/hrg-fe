@@ -21,6 +21,7 @@ export default function Home() {
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2">
               <Link className="hrg-button hrg-button-primary hrg-start-link" to="/how-it-works">See how it works</Link>
               <Link className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4" to="/guides/prefab-adu-cost">What does a backyard home cost?</Link>
+              <Link className="inline-flex min-h-11 items-center text-sm font-semibold underline underline-offset-4" to="/guides">Planning guides by area</Link>
             </div>
           </div>
         </section>
