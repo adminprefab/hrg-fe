@@ -1,6 +1,7 @@
 import React from "react";
 import { ArrowUpRight, ArrowDown, Box } from "lucide-react";
 import { Link } from "react-router-dom";
+import HeroFilm from "@/components/home/HeroFilm";
 
 export default function StudioHero({ afterHero }) {
   return (
@@ -20,9 +21,9 @@ export default function StudioHero({ afterHero }) {
               <Box size={17} aria-hidden="true" /> Try HRG Virtual Build
             </Link>
           </div>
-          <figure className="hrg-hero-shot">
-            <img src="/assets/hero.webp" width="1536" height="1024" fetchPriority="high" alt="Modern backyard studio with full-height sliding glass and a gravel terrace" />
-            <figcaption><span>01 / PANELIZED PREFAB</span><span>BACKYARD STUDIO</span></figcaption>
+          <figure className="hrg-hero-shot hrg-hero-film">
+            <HeroFilm />
+            <figcaption><span>01 / PANELIZED PREFAB</span><span>45-SECOND FILM</span></figcaption>
           </figure>
         </div>
       </section>
