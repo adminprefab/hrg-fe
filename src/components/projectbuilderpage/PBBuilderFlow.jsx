@@ -9,6 +9,7 @@ import PBStepScopes from "./PBStepScopes";
 import PBStepProceed from "./PBStepProceed";
 import PBProjectCard from "./PBProjectCard";
 import PBPlanOptions, { PBFinishLink } from "./PBPlanOptions";
+import PBVirtualBuild, { conceptDetails, defaultConcept } from "./PBVirtualBuild";
 import ValuePrompt from "@/components/projectbuilder/ValuePrompt";
 
 const CARD =
@@ -37,6 +38,8 @@ export default function PBBuilderFlow() {
     utility_info: "",
     plans_file: null,
   });
+  const [concept, setConcept] = useState(defaultConcept);
+  const [previewOpened, setPreviewOpened] = useState(false);
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState("");
   const [submitted, setSubmitted] = useState(false);
@@ -136,6 +139,7 @@ export default function PBBuilderFlow() {
         lead_flow: "Project Builder Page",
         details: leadDetails({
           flow: "Project Builder Page (home page)",
+          build: previewOpened ? [conceptDetails(concept, data.plumbing)] : [],
           jurisdiction: data.jurisdiction,
           cityContact: data.city_contact,
           sewerType: data.sewer_type,
@@ -251,6 +255,17 @@ export default function PBBuilderFlow() {
                 />
               </div>
             )}
+
+            <PBVirtualBuild
+              sf={sf}
+              estimate={estimate}
+              plumbing={data.plumbing}
+              concept={concept}
+              onChange={(name, value) => setConcept((previous) => ({ ...previous, [name]: value }))}
+              onOpen={() => setPreviewOpened(true)}
+              onExample={() => setField("sf", "800")}
+              submitted={submitted}
+            />
 
             {/* 06 · Proceed */}
             <div id="proceed" className="scroll-mt-32">

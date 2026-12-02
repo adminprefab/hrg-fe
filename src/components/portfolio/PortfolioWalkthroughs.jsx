@@ -44,13 +44,16 @@ export default function PortfolioWalkthroughs({ showReferenceLink = true }) {
           <div>
             <p className="hrg-tours__eyebrow"><ArrowDownRight size={15} aria-hidden="true" /> Our work</p>
             <h2>Look around.</h2>
-            <p>Explore the details in our project photos, or step inside an interactive 3D concept.</p>
+            <p>Tour existing project photos, explore a sample 3D concept, or start a free conceptual preview of your own home.</p>
           </div>
-          {showReferenceLink && <Link className="hrg-tours__link" to="/references">View the full portfolio <ArrowRight size={16} aria-hidden="true" /></Link>}
+          <div className="flex flex-wrap gap-x-6 gap-y-1">
+            <Link className="hrg-tours__link" to="/project-builder#virtual-build">Create my 3D preview <ArrowRight size={16} aria-hidden="true" /></Link>
+            {showReferenceLink && <Link className="hrg-tours__link" to="/references">View the full portfolio <ArrowRight size={16} aria-hidden="true" /></Link>}
+          </div>
         </div>
         <div className="hrg-tours__choices" role="group" aria-label="Choose a walkthrough">
           {tours.map(({ name }, index) => <button key={name} type="button" aria-pressed={tour === index} onClick={() => selectTour(index)}>{name}</button>)}
-          <button type="button" aria-pressed={tour === tours.length} onClick={() => selectTour(tours.length)}><Box size={16} aria-hidden="true" /> 3D studio concept</button>
+          <button type="button" aria-pressed={tour === tours.length} onClick={() => selectTour(tours.length)}><Box size={16} aria-hidden="true" /> Sample 3D studio</button>
         </div>
         {active ? (
           <div className="hrg-tours__frame">

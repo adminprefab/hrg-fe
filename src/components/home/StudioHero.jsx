@@ -1,5 +1,6 @@
 import React from "react";
-import { ArrowUpRight, ArrowDown } from "lucide-react";
+import { ArrowUpRight, ArrowDown, Box } from "lucide-react";
+import { Link } from "react-router-dom";
 
 export default function StudioHero({ afterHero }) {
   return (
@@ -9,12 +10,15 @@ export default function StudioHero({ afterHero }) {
           <div className="hrg-hero-copy">
             <p className="hrg-kicker"><span />THE PREFAB BUILDING SYSTEM</p>
             <h1 id="hrg-home-title">America’s turnkey <em>prefab</em> building solution.</h1>
-            <p className="hrg-hero-deck">Design it. Visualize it. Price it. Build it.</p>
-            <p className="hrg-hero-detail">Custom prefab homes, additions and ADUs. Start with your property, see a planning budget, and choose how much you want HRG to coordinate.</p>
+            <p className="hrg-hero-deck">Design it. Visualize it. Build it.</p>
+            <p className="hrg-hero-detail">Configure your future home, explore a free conceptual 3D preview, and see what it could cost to build.</p>
             <div className="hrg-button-row">
               <a href="#build" className="hrg-button hrg-button-primary">See what it could cost <ArrowUpRight size={17} aria-hidden="true" /></a>
               <a href="#portfolio" className="hrg-button hrg-button-outline">Explore our work <ArrowDown size={16} aria-hidden="true" /></a>
             </div>
+            <Link to="/project-builder#virtual-build" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">
+              <Box size={17} aria-hidden="true" /> Try HRG Virtual Build
+            </Link>
           </div>
           <figure className="hrg-hero-shot">
             <img src="/assets/hero.webp" width="1536" height="1024" fetchPriority="high" alt="Modern backyard studio with full-height sliding glass and a gravel terrace" />
