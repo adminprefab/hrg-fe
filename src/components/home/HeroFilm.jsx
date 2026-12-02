@@ -1,5 +1,13 @@
 import React, { useEffect, useRef, useState } from "react";
 
+const FILM_SRC = "/assets/hrg-hero-film.mp4";
+const MOTION_ALLOWED = "(prefers-reduced-motion: no-preference)";
+
+function ensureManualSource(video) {
+  // Reduced-motion users get the poster until they choose to play.
+  if (!video.currentSrc) video.src = FILM_SRC;
+}
+
 export default function HeroFilm() {
   const boxRef = useRef(null);
   const videoRef = useRef(null);
@@ -18,21 +26,28 @@ export default function HeroFilm() {
     reducedMotion.current = motion;
     const playQuietly = () => {
       if (!inViewRef.current || motion.matches || pausedByUser.current || !video.paused) return;
+      video.autoplay = true;
+      if (!video.currentSrc && video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) video.load();
       video.defaultMuted = true;
       video.muted = true;
       video.play().catch(() => {});
     };
     const syncMotion = () => {
-      if (motion.matches) video.pause();
-      else playQuietly();
+      if (motion.matches) {
+        video.autoplay = false;
+        video.pause();
+      } else playQuietly();
     };
     motion.addEventListener("change", syncMotion);
+    if (motion.matches) syncMotion();
+    setPlaying(!video.paused && video.readyState >= 3);
     let observer;
     if ("IntersectionObserver" in window) {
       observer = new IntersectionObserver(([entry]) => {
         inViewRef.current = entry.isIntersecting && entry.intersectionRatio >= 0.2;
         if (inViewRef.current) playQuietly();
         else {
+          video.autoplay = false;
           video.pause();
           video.muted = true;
           video.loop = true;
@@ -60,6 +75,8 @@ export default function HeroFilm() {
       return;
     }
     pausedByUser.current = false;
+    video.autoplay = false;
+    ensureManualSource(video);
     video.muted = false;
     video.loop = false;
     video.currentTime = 0;
@@ -75,8 +92,11 @@ export default function HeroFilm() {
     const video = videoRef.current;
     if (!video) return;
     pausedByUser.current = !video.paused;
-    if (video.paused) video.play().catch(() => {});
-    else video.pause();
+    video.autoplay = false;
+    if (video.paused) {
+      ensureManualSource(video);
+      video.play().catch(() => {});
+    } else video.pause();
   };
 
   const onEnded = () => {
@@ -96,6 +116,7 @@ export default function HeroFilm() {
       <video
         ref={videoRef}
         muted
+        autoPlay
         loop
         playsInline
         preload="metadata"
@@ -107,7 +128,7 @@ export default function HeroFilm() {
         onPause={() => setPlaying(false)}
         onEnded={onEnded}
       >
-        <source src="/assets/hrg-hero-film.mp4" type="video/mp4" />
+        <source src={FILM_SRC} type="video/mp4" media={MOTION_ALLOWED} />
       </video>
       <div className="hrg-film-controls">
         <button type="button" className="hrg-film-control" onClick={togglePlayback}>
