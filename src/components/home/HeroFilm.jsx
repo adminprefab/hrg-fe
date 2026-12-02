@@ -1,7 +1,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 
-const FILM_SRC = "/assets/hrg-hero-film.mp4";
+const FILM_SRC = "/assets/hrg-hero-film-v3.mp4";
 const MOTION_ALLOWED = "(prefers-reduced-motion: no-preference)";
 
 function ensureManualSource(video) {
@@ -122,10 +122,10 @@ export default function HeroFilm() {
           loop
           playsInline
           preload="metadata"
-          poster="/assets/hrg-hero-film-poster.jpg"
+          poster="/assets/hrg-hero-film-v3-poster.jpg"
           width="1280"
           height="720"
-          aria-label="HRG Prefab: how a backyard build comes together, 45 seconds"
+          aria-label="HRG Prefab: how a backyard build comes together, 36 seconds"
           onPlaying={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onEnded={onEnded}
@@ -134,7 +134,7 @@ export default function HeroFilm() {
         </video>
       </div>
       <figcaption className="hrg-film-bar">
-        <span>45-SECOND FILM</span>
+        <span>36-SECOND FILM</span>
         <div className="hrg-film-controls" role="group" aria-label="Film controls">
           <button type="button" className="hrg-film-control" onClick={togglePlayback} aria-label={playing ? "Pause film" : "Play film"}>
             {playing ? <Pause size={17} aria-hidden="true" /> : <Play size={17} aria-hidden="true" />}
