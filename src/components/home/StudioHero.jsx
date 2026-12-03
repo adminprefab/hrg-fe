@@ -1,6 +1,5 @@
 import React from "react";
-import { ArrowUpRight, Box } from "lucide-react";
-import { Link } from "react-router-dom";
+import { ArrowUpRight } from "lucide-react";
 import HeroFilm from "@/components/home/HeroFilm";
 
 export default function StudioHero({ afterHero }) {
@@ -9,17 +8,16 @@ export default function StudioHero({ afterHero }) {
       <section className="hrg-hero" aria-labelledby="hrg-home-title">
         <div className="hrg-wrap hrg-hero-grid">
           <div className="hrg-hero-copy">
-            <p className="hrg-kicker"><span />THE PREFAB BUILDING SYSTEM</p>
             <h1 id="hrg-home-title">America’s turnkey <em>prefab</em> building solution.</h1>
             <p className="hrg-hero-deck">Design it. Visualize it. Build it.</p>
           </div>
           <div className="hrg-hero-actions">
-            <p className="hrg-hero-detail">Plan a backyard home for family, a guest house, or an addition. Explore a free conceptual 3D preview and see what your project could cost.</p>
+            <p className="hrg-hero-detail">Explore a layout and see what your project could cost.</p>
             <div className="hrg-button-row">
-              <a href="#build" className="hrg-button hrg-button-primary">Start Project Builder <ArrowUpRight size={17} aria-hidden="true" /></a>
-              <Link to="/project-builder#virtual-build" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">
-                <Box size={17} aria-hidden="true" /> Try HRG Virtual Build
-              </Link>
+              <a href="#build" className="hrg-button hrg-button-primary">Build my project <ArrowUpRight size={17} aria-hidden="true" /></a>
+              <a href="#virtual-build" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">
+                Preview in 3D
+              </a>
             </div>
           </div>
           <figure className="hrg-hero-shot hrg-hero-film">

@@ -45,6 +45,59 @@ const ready = (locator) => locator.waitFor({ state: "visible", timeout: 15000 })
 const evalMeta = (page) => page.evaluate(() => window.qaMeta.filter(e => e[0] === "track" && e[1] === "Lead"));
 const mock = () => ({ leads: [], email: [], fail: false });
 const pageAt = (page, path) => page.goto(new URL(path, base).href, { waitUntil: "domcontentloaded" });
+async function checkHomeBuilder(page, traffic, device) {
+  await pageAt(page, "/?utm_source=qa");
+  const builder = page.locator("#build");
+  await page.locator(".hrg-hero").getByRole("link", {name: "Build my project"}).click();
+  assert.equal(await page.locator(".hrg-hero").getByRole("link", {name: "Preview in 3D"}).getAttribute("href"), "#virtual-build");
+  const choice = device === "phone" ? "Materials only" : "Turnkey planning";
+  const compactHeight = await builder.evaluate(el => Math.round(el.getBoundingClientRect().height));
+  assert(compactHeight < await page.evaluate(() => innerHeight), "unopened builder fits on one screen");
+  assert.equal(await builder.getByLabel("Property address").isVisible(), false);
+  await builder.getByRole("button", {name: new RegExp(choice)}).click();
+  await ready(builder.getByLabel("Property address"));
+  assert.equal(new URL(page.url()).searchParams.get("utm_source"), "qa");
+  await builder.getByLabel("City", {exact: true}).fill("Test City");
+  await builder.getByLabel("ZIP", {exact: true}).fill("90001");
+  await builder.getByRole("button", {name: "800", exact: true}).click();
+  await builder.getByRole("link", {name: "Continue to plumbing"}).click();
+  await builder.getByRole("button", {name: "No", exact: true}).click();
+  await builder.getByRole("link", {name: "Continue to services"}).click();
+  assert.equal(await builder.getByRole("button", {name: "Flat", exact: true}).isVisible(), device === "desktop");
+  await builder.getByRole("link", {name: "View project budget"}).click();
+  await page.goBack();
+  await ready(builder.getByRole("link", {name: "View project budget"}));
+  await page.goForward();
+  await ready(builder.getByRole("link", {name: "Proceed with my project"}));
+  const budget = device === "phone" ? "$127,600" : "$235,600";
+  assert.equal(await builder.locator(".hrg-builder-toolbar strong").innerText(), budget);
+  await builder.locator("summary").click();
+  await builder.getByRole("navigation", {name: "Edit project answers"}).getByRole("link", {name: "Property and size"}).click();
+  assert.equal(await builder.getByLabel("City", {exact: true}).inputValue(), "Test City");
+  assert.equal(await builder.getByLabel("Project size in square feet").inputValue(), "800");
+  await page.locator(".hrg-hero").getByRole("link", {name: "Preview in 3D"}).click();
+  await ready(builder.locator("#virtual-build").getByText("800 sq. ft.", {exact: true}));
+  await builder.locator(".hrg-builder-toolbar > a").click();
+  await builder.getByRole("link", {name: "Proceed with my project"}).click();
+  const review = builder.locator("#proceed");
+  await review.getByLabel("Name", {exact: true}).fill("Synthetic Homepage Test");
+  await review.getByLabel("Email", {exact: true}).fill("home-test@example.invalid");
+  await review.getByLabel("Phone", {exact: true}).fill("2025550101");
+  const leadsBefore = traffic.leads.length;
+  const emailsBefore = traffic.email.length;
+  await review.getByRole("button", {name: "Schedule project review"}).click();
+  await ready(review.getByText("Your project is in review."));
+  assert.equal(traffic.leads.length, leadsBefore + 1);
+  assert.equal(traffic.leads.at(-1).scope_site_work, device === "desktop");
+  assert.equal(traffic.leads.at(-1).expected_budget, Number(budget.replace(/[^0-9]/g, "")));
+  if (emailsBefore || traffic.email.length || process.env.HRG_EXPECT_TEST_EMAIL === "1") {
+    assert.equal(traffic.email.length, emailsBefore + 1);
+    assert.equal(traffic.email.at(-1).template_params.expected_budget, budget);
+  }
+  assert.equal((await evalMeta(page)).length, 1);
+  console.log(device + " homepage: " + compactHeight + "px unopened, " + choice + ", edits, history, budget and intercepted conversion passed");
+}
+
 try {
   for (const [name, options] of [["desktop", { viewport: {width: 1440,height: 950} }], ["phone", devices["iPhone 13"]]]) {
     const context = await browser.newContext(options);
@@ -143,6 +196,7 @@ try {
     const oldPhoto = await page.locator("#portfolio img").first().getAttribute("src");
     await page.getByRole("button",{name:"Next photo stop"}).click();
     assert.notEqual(await page.locator("#portfolio img").first().getAttribute("src"),oldPhoto);
+    await checkHomeBuilder(page, traffic, name);
     assert.deepEqual(errors, []);
     console.log(name + ": homepage entry, model, orbit, view, options, estimate, diagram, portfolio and layout passed");
     await context.close();

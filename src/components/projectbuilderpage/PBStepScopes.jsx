@@ -43,7 +43,8 @@ function AddOnButton({ added, onToggle, addLabel }) {
   );
 }
 
-export default function PBStepScopes({ data, setField, sf, estimate }) {
+export default function PBStepScopes({ guided = false, data, setField, sf, estimate }) {
+  const showSiteDetails = !guided || data.site_work;
   const hasSf = sf >= PRICING.sfMin;
   const perSf = PRICING.materialsRate + PRICING.materialsRate * PRICING.deliveryPct;
 
@@ -68,6 +69,7 @@ export default function PBStepScopes({ data, setField, sf, estimate }) {
           </span>
           <span className="block mt-3 font-heading text-3xl font-bold text-primary">
             ${PRICING.materialsRate}/SF
+            {guided && <small className="ml-2 text-sm font-normal">Materials only · delivery separate</small>}
           </span>
           <h4 className="mt-4 font-heading text-xl font-bold">Materials for your building</h4>
           <p className="mt-2 text-sm text-foreground/60 leading-relaxed">
@@ -154,17 +156,21 @@ export default function PBStepScopes({ data, setField, sf, estimate }) {
           <h4 className="mt-3 font-heading text-2xl font-bold">
             Prepare the property. Build the structure.
           </h4>
-          <p className="mt-2 text-sm text-foreground/60 leading-relaxed">
-            Depending on the property and approved plans, this scope may include:
-          </p>
-          <div className="mt-5 flex flex-wrap gap-2">
-            {TAGS_SITE.map((t) => (
-              <Tag key={t}>{t}</Tag>
-            ))}
-          </div>
-          <div className="mt-6">
-            <SiteSlopeQuestion answers={data} setField={setField} estimate={estimate} />
-          </div>
+          {showSiteDetails && (
+            <>
+              <p className="mt-2 text-sm text-foreground/60 leading-relaxed">
+                Depending on the property and approved plans, this scope may include:
+              </p>
+              <div className="mt-5 flex flex-wrap gap-2">
+                {TAGS_SITE.map((t) => (
+                  <Tag key={t}>{t}</Tag>
+                ))}
+              </div>
+              <div className="mt-6">
+                <SiteSlopeQuestion answers={data} setField={setField} estimate={estimate} />
+              </div>
+            </>
+          )}
           <div className="mt-5 pt-5 border-t border-border flex flex-wrap items-center justify-between gap-4">
             <div>
               <span className="block text-xs font-semibold uppercase tracking-[0.15em] text-foreground/60">

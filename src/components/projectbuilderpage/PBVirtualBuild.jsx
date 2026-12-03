@@ -85,7 +85,7 @@ export default function PBVirtualBuild({ sf, estimate, plumbing, concept, onChan
   const shared = { onChange };
 
   return (
-    <section id="virtual-build" aria-labelledby="virtual-build-title" className="scroll-mt-32 overflow-hidden rounded-xl border border-border bg-card">
+    <section id="virtual-build" tabIndex={-1} aria-labelledby="virtual-build-title" className="scroll-mt-32 overflow-hidden rounded-xl border border-border bg-card">
       <div className="bg-primary text-primary-foreground p-5 sm:p-8">
         <p className="flex items-center gap-2 text-xs uppercase tracking-widest font-bold">
           <Box size={15} aria-hidden="true" /> HRG Virtual Build
