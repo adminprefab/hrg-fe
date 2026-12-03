@@ -1,5 +1,5 @@
 import React from "react";
-import { ArrowUpRight, ArrowDown, Box } from "lucide-react";
+import { ArrowUpRight, Box } from "lucide-react";
 import { Link } from "react-router-dom";
 import HeroFilm from "@/components/home/HeroFilm";
 
@@ -13,19 +13,18 @@ export default function StudioHero({ afterHero }) {
             <h1 id="hrg-home-title">America’s turnkey <em>prefab</em> building solution.</h1>
             <p className="hrg-hero-deck">Design it. Visualize it. Build it.</p>
           </div>
-          <figure className="hrg-hero-shot hrg-hero-film">
-            <HeroFilm />
-          </figure>
           <div className="hrg-hero-actions">
             <p className="hrg-hero-detail">Plan a backyard home for family, a guest house, or an addition. Explore a free conceptual 3D preview and see what your project could cost.</p>
             <div className="hrg-button-row">
-              <a href="#build" className="hrg-button hrg-button-primary">See what it could cost <ArrowUpRight size={17} aria-hidden="true" /></a>
-              <a href="#portfolio" className="hrg-button hrg-button-outline">Explore our work <ArrowDown size={16} aria-hidden="true" /></a>
+              <a href="#build" className="hrg-button hrg-button-primary">Start Project Builder <ArrowUpRight size={17} aria-hidden="true" /></a>
+              <Link to="/project-builder#virtual-build" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">
+                <Box size={17} aria-hidden="true" /> Try HRG Virtual Build
+              </Link>
             </div>
-            <Link to="/project-builder#virtual-build" className="mt-3 inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">
-              <Box size={17} aria-hidden="true" /> Try HRG Virtual Build
-            </Link>
           </div>
+          <figure className="hrg-hero-shot hrg-hero-film">
+            <HeroFilm />
+          </figure>
         </div>
       </section>
       {afterHero}

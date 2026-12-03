@@ -34,3 +34,5 @@
   .hrg-chat-heading { padding: 10px 16px; }
   .hrg-chat-heading h2 { font-size: 18px; }
 }
+
+.hrg-chat-launcher-compact { justify-content: center; width: 44px; min-height: 44px; padding: 0; border-radius: 50%; }

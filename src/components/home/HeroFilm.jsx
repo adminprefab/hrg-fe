@@ -2,11 +2,9 @@ import React, { useEffect, useRef, useState } from "react";
 import { Pause, Play, Volume2, VolumeX } from "lucide-react";
 
 const FILM_SRC = "/assets/hrg-hero-film-v3.mp4";
-const MOTION_ALLOWED = "(prefers-reduced-motion: no-preference)";
 
-function ensureManualSource(video) {
-  // Reduced-motion users get the poster until they choose to play.
-  if (!video.currentSrc) video.src = FILM_SRC;
+function ensureSource(video) {
+  if (!video.hasAttribute("src")) video.src = FILM_SRC;
 }
 
 export default function HeroFilm() {
@@ -27,15 +25,13 @@ export default function HeroFilm() {
     reducedMotion.current = motion;
     const playQuietly = () => {
       if (!inViewRef.current || motion.matches || pausedByUser.current || !video.paused) return;
-      video.autoplay = true;
-      if (!video.currentSrc && video.networkState === HTMLMediaElement.NETWORK_NO_SOURCE) video.load();
+      ensureSource(video);
       video.defaultMuted = true;
       video.muted = true;
       video.play().catch(() => {});
     };
     const syncMotion = () => {
       if (motion.matches) {
-        video.autoplay = false;
         video.pause();
       } else playQuietly();
     };
@@ -48,7 +44,6 @@ export default function HeroFilm() {
         inViewRef.current = entry.isIntersecting && entry.intersectionRatio >= 0.2;
         if (inViewRef.current) playQuietly();
         else {
-          video.autoplay = false;
           video.pause();
           video.muted = true;
           video.loop = true;
@@ -76,8 +71,7 @@ export default function HeroFilm() {
       return;
     }
     pausedByUser.current = false;
-    video.autoplay = false;
-    ensureManualSource(video);
+    ensureSource(video);
     video.muted = false;
     video.loop = false;
     video.currentTime = 0;
@@ -93,9 +87,8 @@ export default function HeroFilm() {
     const video = videoRef.current;
     if (!video) return;
     pausedByUser.current = !video.paused;
-    video.autoplay = false;
     if (video.paused) {
-      ensureManualSource(video);
+      ensureSource(video);
       video.play().catch(() => {});
     } else video.pause();
   };
@@ -118,10 +111,9 @@ export default function HeroFilm() {
         <video
           ref={videoRef}
           muted
-          autoPlay
           loop
           playsInline
-          preload="metadata"
+          preload="none"
           poster="/assets/hrg-hero-film-v3-poster.jpg"
           width="1280"
           height="720"
@@ -129,9 +121,7 @@ export default function HeroFilm() {
           onPlaying={() => setPlaying(true)}
           onPause={() => setPlaying(false)}
           onEnded={onEnded}
-        >
-          <source src={FILM_SRC} type="video/mp4" media={MOTION_ALLOWED} />
-        </video>
+        />
       </div>
       <figcaption className="hrg-film-bar">
         <span>36-SECOND FILM</span>

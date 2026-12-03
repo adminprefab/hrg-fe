@@ -80,6 +80,6 @@ export default function HrgChat() {
         <div><a href="/see-what-fits">Start your project</a><a href="/contact">Talk with HRG</a><button onClick={clear}>Clear chat</button></div>
       </footer>
     </section>}
-    <button ref={launcher} className="hrg-chat-launcher" aria-expanded={open} aria-controls="hrg-chat-panel" onClick={() => open ? close() : setOpen(true)}><MessageSquare size={18} aria-hidden="true" />{open ? 'Close chat' : 'Ask HRG'}</button>
+    <button ref={launcher} className={pathname === "/" ? "hrg-chat-launcher hrg-chat-launcher-compact" : "hrg-chat-launcher"} aria-expanded={open} aria-controls="hrg-chat-panel" onClick={() => open ? close() : setOpen(true)}><MessageSquare size={18} aria-hidden="true" /><span className={pathname === "/" ? "sr-only" : undefined}>{open ? 'Close chat' : 'Ask HRG'}</span></button>
   </div>;
 }
