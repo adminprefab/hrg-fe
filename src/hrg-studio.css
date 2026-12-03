@@ -74,7 +74,7 @@
 .hrg-home #build { scroll-margin-top:78px; }
 .hrg-home #build > div { width:min(calc(100% - 88px),1320px); max-width:none; padding-inline:0; }
 /* A single plain-language starting point, without carousel controls. */
-.hrg-start { padding:0 0 26px; color:var(--hrg-ink); background:var(--hrg-paper); scroll-margin-top:88px; }
+.hrg-start { padding:26px 0; color:var(--hrg-ink); background:var(--hrg-paper); scroll-margin-top:88px; }
 .hrg-start-panel {
   display:flex; align-items:center; justify-content:space-between; gap:18px 28px; padding:20px 24px;
   background:var(--hrg-panel); border:1px solid var(--hrg-line); border-radius:8px;
@@ -140,7 +140,14 @@
   .hrg-button { transition:none; }
 }
 
-/* Keep the film before the supporting copy on small screens. */
+/* The homepage photograph links to the full walkthrough below the builder. */
+.hrg-project-preview { padding-bottom:16px; background:var(--hrg-paper); color:var(--hrg-ink); }
+.hrg-project-preview figure { margin-block:0; }
+.hrg-project-preview img { display:block; width:100%; aspect-ratio:3 / 1; object-fit:cover; object-position:center 56%; border-radius:4px; }
+.hrg-project-preview figcaption { display:flex; flex-wrap:wrap; align-items:center; justify-content:space-between; gap:0 16px; padding-top:4px; color:var(--hrg-muted); font-size:.875rem; }
+.hrg-project-preview a { display:inline-flex; align-items:center; min-height:44px; color:var(--hrg-ink); font-weight:650; text-decoration:underline; text-underline-offset:4px; }
+
+/* Keep the film beside the headline on desktop. */
 .hrg-hero-grid:has(.hrg-hero-film) { row-gap:0; }
 .hrg-hero-grid:has(.hrg-hero-film) .hrg-hero-copy { grid-column:1; grid-row:1; align-self:end; }
 .hrg-hero-actions { grid-column:1; grid-row:2; align-self:start; }
@@ -159,9 +166,17 @@
 .hrg-film-control:focus-visible { outline:2px solid currentColor; outline-offset:-2px; }
 @media (max-width: 700px) {
   /* On phones the film sits below the copy instead of behind it. */
-  .hrg-hero:has(.hrg-hero-film) { padding:22px 0 30px; }
-  .hrg-hero-shot.hrg-hero-film { position:static; inset:auto; pointer-events:auto; margin-top:16px; }
+  .hrg-hero:has(.hrg-hero-film) { padding:18px 0 12px; }
+  .hrg-hero-shot.hrg-hero-film { position:static; inset:auto; pointer-events:auto; margin-top:10px; }
   .hrg-hero-shot.hrg-hero-film::after { content:none; }
   .hrg-hero-shot.hrg-hero-film .hrg-film-bar { position:static; margin-top:4px; }
-  .hrg-hero-actions { margin-top:14px; }
+  .hrg-hero-detail { margin:6px 0 10px; }
+  .hrg-hero-actions { margin-top:6px; }
+  .hrg-hero-actions .hrg-button-row { column-gap:12px; row-gap:2px; }
+  .hrg-hero-actions .hrg-button-row > a { font-size:.8rem; }
+  .hrg-project-preview { padding:12px 0 4px; }
+  .hrg-project-preview img { aspect-ratio:16 / 9; }
+  .hrg-home .hrg-section-nav > div { column-gap:16px; padding-block:10px; }
+  .hrg-home #build { padding-block:32px 42px; }
+  .hrg-home .hrg-tours { padding-block:40px; }
 }
