@@ -3,6 +3,7 @@ import { base44 } from "@/api/base44Client";
 import { createLead, landDevFields, leadDetails, sendLeadEmail, uploadNote, trackLead } from "@/lib/leadEmail";
 import { PRICING, buildProject, money } from "@/lib/projectPricing";
 import StepHeading from "./StepHeading";
+import PBHomeBuilder from "./PBHomeBuilder";
 import PBStepProperty from "./PBStepProperty";
 import PBStepSize from "./PBStepSize";
 import PBStepScopes from "./PBStepScopes";
@@ -15,7 +16,7 @@ import ValuePrompt from "@/components/projectbuilder/ValuePrompt";
 const CARD =
   "rounded-xl bg-card border border-border/70 shadow-[0_10px_40px_rgba(0,0,0,0.05)] p-6 md:p-10";
 
-export default function PBBuilderFlow() {
+export default function PBBuilderFlow({ guided = false }) {
   const [data, setData] = useState({
     street: "",
     city: "",
@@ -162,6 +163,112 @@ export default function PBBuilderFlow() {
     }
   };
 
+  const details = (
+    <>
+      <div className={CARD}>
+        <PBStepProperty data={data} setField={setField} />
+      </div>
+
+      <div id="project-size" tabIndex={-1} className="scroll-mt-28 pt-2">
+        <PBStepSize data={data} setField={setField} />
+      </div>
+
+      {showValuePrompt && !submitted && (
+        <ValuePrompt
+          sf={sf}
+          answers={data}
+          onApply={(size) => setField("sf", String(size))}
+        />
+      )}
+    </>
+  );
+
+  const plumbing = (
+    <div className={CARD}>
+      <StepHeading
+        num="03"
+        title="Will your project include plumbing?"
+      />
+      <p className="mt-3 text-foreground/60 leading-relaxed">
+        A bathroom, kitchenette or any fixture that needs water and
+        sewer or septic.
+      </p>
+      <div className="mt-6 flex gap-4 max-w-sm">
+        {["Yes", "No"].map((v) => (
+          <button
+            key={v}
+            type="button"
+            onClick={() => setField("plumbing", v)}
+            aria-pressed={data.plumbing === v}
+            className={`flex-1 py-4 rounded-md border font-heading text-xl font-bold uppercase tracking-wide transition-colors ${
+              data.plumbing === v
+                ? "border-primary bg-primary text-primary-foreground"
+                : "border-border bg-secondary text-foreground hover:border-primary/50"
+            }`}
+          >
+            {v}
+          </button>
+        ))}
+      </div>
+      {data.plumbing === "No" && (
+        <p className="mt-6 text-sm font-semibold text-primary">
+          {`No plumbing takes ${money(-estimate.siteWork.credit)} off Site Work + Assembly${
+            sf >= PRICING.sfMin ? `, now ${money(estimate.p3)}` : ""
+          }.`}
+        </p>
+      )}
+    </div>
+  );
+
+  const scopes = (
+    <div className={CARD}>
+      <PBStepScopes guided={guided} data={data} setField={setField} sf={sf} estimate={estimate} />
+    </div>
+  );
+  const budget = <PBProjectCard data={data} setField={setField} estimate={estimate} sf={sf} />;
+  const preview = (
+    <PBVirtualBuild
+      sf={sf}
+      estimate={estimate}
+      plumbing={data.plumbing}
+      concept={concept}
+      onChange={(name, value) => setConcept((previous) => ({ ...previous, [name]: value }))}
+      onOpen={() => setPreviewOpened(true)}
+      onExample={() => setField("sf", "800")}
+      submitted={submitted}
+    />
+  );
+  const review = (
+    <PBStepProceed
+      guided={guided}
+      data={data}
+      setField={setField}
+      sf={sf}
+      estimate={estimate}
+      onSubmit={submit}
+      loading={loading}
+      error={error}
+      submitted={submitted}
+    />
+  );
+
+  if (guided) {
+    return (
+      <PBHomeBuilder
+        sf={sf}
+        estimate={estimate}
+        setPackage={setPackage}
+        submitted={submitted}
+        details={details}
+        plumbing={plumbing}
+        scopes={scopes}
+        budget={budget}
+        preview={preview}
+        review={review}
+      />
+    );
+  }
+
   return (
     <section id="build" className="py-20 md:py-24 bg-background scroll-mt-20">
       <div className="max-w-6xl mx-auto px-6 lg:grid lg:grid-cols-[minmax(0,1fr)_360px] lg:gap-14">
@@ -178,122 +285,20 @@ export default function PBBuilderFlow() {
           {!submitted && <PBPlanOptions data={data} sf={sf} setPackage={setPackage} />}
 
           <div className="mt-10 space-y-8">
-            {/* 01 · Property */}
-            <div className={CARD}>
-              <PBStepProperty data={data} setField={setField} />
-            </div>
-
-            {/* 02 · Size */}
-            <div id="project-size" className="scroll-mt-28 pt-2">
-              <PBStepSize data={data} setField={setField} />
-            </div>
-
-            {/* More space. Better value. */}
-            {showValuePrompt && !submitted && (
-              <ValuePrompt
-                sf={sf}
-                answers={data}
-                onApply={(size) => setField("sf", String(size))}
-              />
-            )}
-
-            {/* 03 · Plumbing */}
-            {!submitted && (
-              <div className={CARD}>
-                <StepHeading
-                  num="03"
-                  title="Will your project include plumbing?"
-                />
-                <p className="mt-3 text-foreground/60 leading-relaxed">
-                  A bathroom, kitchenette or any fixture that needs water and
-                  sewer or septic.
-                </p>
-                <div className="mt-6 flex gap-4 max-w-sm">
-                  {["Yes", "No"].map((v) => (
-                    <button
-                      key={v}
-                      type="button"
-                      onClick={() => setField("plumbing", v)}
-                      aria-pressed={data.plumbing === v}
-                      className={`flex-1 py-4 rounded-md border font-heading text-xl font-bold uppercase tracking-wide transition-colors ${
-                        data.plumbing === v
-                          ? "border-primary bg-primary text-primary-foreground"
-                          : "border-border bg-secondary text-foreground hover:border-primary/50"
-                      }`}
-                    >
-                      {v}
-                    </button>
-                  ))}
-                </div>
-                {data.plumbing === "No" && (
-                  <p className="mt-6 text-sm font-semibold text-primary">
-                    {`No plumbing takes ${money(-estimate.siteWork.credit)} off Site Work + Assembly${
-                      sf >= PRICING.sfMin ? `, now ${money(estimate.p3)}` : ""
-                    }.`}
-                  </p>
-                )}
-              </div>
-            )}
-
-            {/* 04 · Scopes */}
-            {!submitted && (
-              <div className={CARD}>
-                <PBStepScopes data={data} setField={setField} sf={sf} estimate={estimate} />
-              </div>
-            )}
-
+            {details}
+            {!submitted && plumbing}
+            {!submitted && scopes}
             {!submitted && <PBFinishLink />}
-
-            {/* 05 · Your project (mobile / tablet) */}
-            {!submitted && (
-              <div id="project-budget" className="scroll-mt-28 lg:hidden">
-                <PBProjectCard
-                  data={data}
-                  setField={setField}
-                  estimate={estimate}
-                  sf={sf}
-                />
-              </div>
-            )}
-
-            <PBVirtualBuild
-              sf={sf}
-              estimate={estimate}
-              plumbing={data.plumbing}
-              concept={concept}
-              onChange={(name, value) => setConcept((previous) => ({ ...previous, [name]: value }))}
-              onOpen={() => setPreviewOpened(true)}
-              onExample={() => setField("sf", "800")}
-              submitted={submitted}
-            />
-
-            {/* 06 · Proceed */}
-            <div id="proceed" className="scroll-mt-32">
-              <PBStepProceed
-                data={data}
-                setField={setField}
-                sf={sf}
-                estimate={estimate}
-                onSubmit={submit}
-                loading={loading}
-                error={error}
-                submitted={submitted}
-              />
-            </div>
+            {!submitted && <div id="project-budget" className="scroll-mt-28 lg:hidden">{budget}</div>}
+            {preview}
+            <div id="proceed" className="scroll-mt-32">{review}</div>
           </div>
         </div>
 
         {/* Sticky project card (desktop) */}
         <aside className="hidden lg:block">
           <div className="sticky top-28 max-h-[calc(100dvh-8rem)] overflow-y-auto overscroll-contain rounded-xl">
-            {!submitted && (
-              <PBProjectCard
-                data={data}
-                setField={setField}
-                estimate={estimate}
-                sf={sf}
-              />
-            )}
+            {!submitted && budget}
           </div>
         </aside>
       </div>

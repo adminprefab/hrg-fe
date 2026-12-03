@@ -98,6 +98,12 @@ export default function PBProjectCard({ data, setField, estimate, sf }) {
           }
           value={hasSf ? money(matsTotal) : `${money(perSf)}/SF`}
         />
+        {data.materials && (
+          <a className="inline-flex min-h-11 items-center text-sm font-semibold text-primary underline underline-offset-4"
+            href="/materials-warranty" target="_blank" rel="noopener noreferrer">
+            Materials warranty<span className="sr-only"> (opens in a new tab)</span>
+          </a>
+        )}
         {estimate.p1 > 0 && (
           <div className="rounded-md border border-primary/40 px-4 py-3">
             <div className="flex items-center justify-between gap-3">

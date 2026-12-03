@@ -6,6 +6,7 @@ import PBWhatWeHandle from "@/components/projectbuilderpage/PBWhatWeHandle";
 import PBBuilderFlow from "@/components/projectbuilderpage/PBBuilderFlow";
 import PBHowItWorks from "@/components/projectbuilderpage/PBHowItWorks";
 import PortfolioWalkthroughs from "@/components/portfolio/PortfolioWalkthroughs";
+import { pressCoverage } from "@/lib/pressCoverage";
 import { ADU_EXAMPLES } from "@/lib/references";
 import FaqSection from "@/components/home/FaqSection";
 
@@ -15,25 +16,39 @@ export default function Home() {
   return (
     <div className="hrg-home bg-background">
       <StudioHero afterHero={
-        <section className="hrg-project-preview" aria-label="Featured project">
+        <section className="hrg-project-preview" aria-label="Featured architectural reference">
           <figure className="hrg-wrap">
             <img
               src={featuredProject.img}
               srcSet={`/references/adu-deck-560.webp 560w, ${featuredProject.img} 1000w`}
-              sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 1050px) calc(100vw - 48px), min(calc(100vw - 88px), 1320px)"
+              sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 1408px) 60vw, 800px"
+              width="1000"
+              height="800"
               alt={featuredProject.caption}
               loading="lazy"
               decoding="async"
             />
             <figcaption>
-              <span>{featuredProject.caption}</span>
+              <span className="hrg-kicker">Architectural reference</span>
+              <h2>{featuredProject.caption}</h2>
+              <p>{featuredProject.description}</p>
               <a href="#portfolio">Explore our work</a>
             </figcaption>
           </figure>
+          {pressCoverage.length > 0 && (
+            <nav aria-label="Published coverage" className="hrg-wrap hrg-project-press">
+              <span>In the press</span>
+              {pressCoverage.map(({ outlet, headline, url, sponsored }) => (
+                <a key={url} href={url} aria-label={`${outlet}: ${headline}${sponsored ? " (sponsored)" : ""}`}>
+                  {outlet}{sponsored && " (sponsored)"}
+                </a>
+              ))}
+            </nav>
+          )}
         </section>
       } />
       <PBSectionNav home />
-      <PBBuilderFlow />
+      <PBBuilderFlow guided />
       <PortfolioWalkthroughs />
       <section id="publications" className="hrg-start" aria-labelledby="hrg-start-title">
         <div className="hrg-wrap hrg-start-panel">

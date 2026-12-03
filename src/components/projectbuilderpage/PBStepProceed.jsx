@@ -74,7 +74,7 @@ function SummaryRow({ label, value, strong = false }) {
   );
 }
 
-export default function PBStepProceed({ data, setField, sf, estimate, onSubmit, loading, error, submitted }) {
+export default function PBStepProceed({ guided = false, data, setField, sf, estimate, onSubmit, loading, error, submitted }) {
   const address = [data.street, data.city, data.zip].filter(Boolean).join(", ");
   const [contactError, setContactError] = useState(false);
 
@@ -112,17 +112,17 @@ export default function PBStepProceed({ data, setField, sf, estimate, onSubmit, 
   const handleSubmit = () => {
     if (!addressValid) {
       setContactError(true);
-      document.getElementById("build")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!guided) document.getElementById("build")?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
     if (!sizeValid) {
       setContactError(true);
-      document.getElementById("project-size")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!guided) document.getElementById("project-size")?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
     if (!contactValid) {
       setContactError(true);
-      document.getElementById("proceed")?.scrollIntoView({ behavior: "smooth", block: "start" });
+      if (!guided) document.getElementById("proceed")?.scrollIntoView({ behavior: "smooth", block: "start" });
       return;
     }
     setContactError(false);
@@ -136,7 +136,7 @@ export default function PBStepProceed({ data, setField, sf, estimate, onSubmit, 
         Here's the project you built. Add a few details and we'll schedule your project review.
       </p>
       <a
-        href="#build"
+        href={guided ? "#project-details" : "#build"}
         className="mt-3 inline-block text-xs font-bold uppercase tracking-wide text-primary hover:underline"
       >
         Edit my project
@@ -241,11 +241,13 @@ export default function PBStepProceed({ data, setField, sf, estimate, onSubmit, 
       {contactError && !addressValid && (
         <p role="alert" className="mt-6 text-sm font-semibold text-destructive">
           Please add the property address (or city and ZIP) in step 01 so we can review your project.
+          {guided && <a className="ml-1 underline" href="#project-details">Edit property</a>}
         </p>
       )}
       {contactError && addressValid && !sizeValid && (
         <p role="alert" className="mt-6 text-sm font-semibold text-destructive">
           Please add your project size in step 02 (at least {PRICING.sfMin} SF) so we can review your project.
+          {guided && <a className="ml-1 underline" href="#project-size">Edit size</a>}
         </p>
       )}
       {contactError && addressValid && sizeValid && !contactValid && (

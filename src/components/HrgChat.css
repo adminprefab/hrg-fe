@@ -27,6 +27,7 @@
 .hrg-chat-footer a, .hrg-chat-footer button { display: inline-flex; align-items: center; min-height: 36px; text-decoration: underline; text-underline-offset: 3px; font-size: 11px; }
 @media (max-width: 1023px) {
   .hrg-chat { right: 14px; bottom: calc(100px + env(safe-area-inset-bottom, 0px)); }
+  .hrg-chat:has(.hrg-chat-launcher-compact) { bottom: calc(12px + env(safe-area-inset-bottom, 0px)); }
   .hrg-chat-panel { width: min(400px, calc(100vw - 28px)); height: min(580px, calc(100dvh - 190px - env(safe-area-inset-bottom, 0px))); }
 }
 @media (max-height: 600px) {
