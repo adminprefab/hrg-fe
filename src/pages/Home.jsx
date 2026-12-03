@@ -1,5 +1,6 @@
 import React from "react";
 import StudioHero from "@/components/home/StudioHero";
+import HomeWalkthrough from "@/components/home/HomeWalkthrough";
 import { Link } from "react-router-dom";
 import PBSectionNav from "@/components/projectbuilderpage/PBSectionNav";
 import PBWhatWeHandle from "@/components/projectbuilderpage/PBWhatWeHandle";
@@ -16,36 +17,39 @@ export default function Home() {
   return (
     <div className="hrg-home bg-background">
       <StudioHero afterHero={
-        <section className="hrg-project-preview" aria-label="Featured architectural reference">
-          <figure className="hrg-wrap">
-            <img
-              src={featuredProject.img}
-              srcSet={`/references/adu-deck-560.webp 560w, ${featuredProject.img} 1000w`}
-              sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 1408px) 60vw, 800px"
-              width="1000"
-              height="800"
-              alt={featuredProject.caption}
-              loading="lazy"
-              decoding="async"
-            />
-            <figcaption>
-              <span className="hrg-kicker">Architectural reference</span>
-              <h2>{featuredProject.caption}</h2>
-              <p>{featuredProject.description}</p>
-              <a href="#portfolio">Explore our work</a>
-            </figcaption>
-          </figure>
-          {pressCoverage.length > 0 && (
-            <nav aria-label="Published coverage" className="hrg-wrap hrg-project-press">
-              <span>In the press</span>
-              {pressCoverage.map(({ outlet, headline, url, sponsored }) => (
-                <a key={url} href={url} aria-label={`${outlet}: ${headline}${sponsored ? " (sponsored)" : ""}`}>
-                  {outlet}{sponsored && " (sponsored)"}
-                </a>
-              ))}
-            </nav>
-          )}
-        </section>
+        <>
+          <HomeWalkthrough />
+          <section className="hrg-project-preview" aria-label="Featured architectural reference">
+            <figure className="hrg-wrap">
+              <img
+                src={featuredProject.img}
+                srcSet={`/references/adu-deck-560.webp 560w, ${featuredProject.img} 1000w`}
+                sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 1408px) 48vw, 650px"
+                width="1000"
+                height="800"
+                alt={featuredProject.caption}
+                loading="lazy"
+                decoding="async"
+              />
+              <figcaption>
+                <span className="hrg-kicker">Architectural reference</span>
+                <h2>{featuredProject.caption}</h2>
+                <p>{featuredProject.description}</p>
+                <a href="#portfolio">Explore our work</a>
+              </figcaption>
+            </figure>
+            {pressCoverage.length > 0 && (
+              <nav aria-label="Published coverage" className="hrg-wrap hrg-project-press">
+                <span>In the press</span>
+                {pressCoverage.map(({ outlet, headline, url, sponsored }) => (
+                  <a key={url} href={url} aria-label={`${outlet}: ${headline}${sponsored ? " (sponsored)" : ""}`}>
+                    {outlet}{sponsored && " (sponsored)"}
+                  </a>
+                ))}
+              </nav>
+            )}
+          </section>
+        </>
       } />
       <PBSectionNav home />
       <PBBuilderFlow guided />

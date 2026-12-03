@@ -1,0 +1,47 @@
+.hrg-courtyard { --tour-paper:#f1eadd; --tour-ink:#28352b; --tour-night:#222b24; --tour-brass:#d5a972; background:var(--tour-paper); color:var(--tour-ink); padding:clamp(30px,5vw,76px) 0; scroll-margin-top:88px; }
+.hrg-courtyard-grid { display:grid; grid-template-columns:minmax(0,.65fr) minmax(0,1.35fr); gap:12px clamp(24px,4vw,64px); align-items:center; }
+.hrg-courtyard-kicker { font-size:.72rem; letter-spacing:.14em; text-transform:uppercase; font-weight:750; }
+.hrg-courtyard-kicker span { margin:0 .28em; color:#765033; }
+.hrg-courtyard-copy h2 { font-family:var(--hrg-display,Georgia,serif); font-size:clamp(3.4rem,7vw,7rem); font-weight:450; letter-spacing:-.055em; line-height:.93; margin:.19em 0 .23em; }
+.hrg-courtyard-copy p { font-size:clamp(1rem,1.15vw,1.15rem); line-height:1.55; max-width:28ch; }
+.hrg-courtyard-actions { margin-top:clamp(13px,2vw,24px); display:flex; flex-wrap:wrap; gap:5px 14px; align-items:center; }
+.hrg-courtyard-trigger { display:inline-flex; gap:9px; align-items:center; min-height:44px; font-size:.91rem; font-weight:700; text-underline-offset:.24em; text-decoration:underline; }
+.hrg-courtyard-stage { background:var(--tour-night); min-width:0; color:#f6f2e6; border-radius:4px; overflow:hidden; }
+.hrg-courtyard-stage :focus-visible { outline:2px solid #efd2a0; outline-offset:-3px; }
+.hrg-courtyard-stage [role="region"]:focus { outline:none; }
+.hrg-courtyard-poster { position:relative; margin:0; background:var(--tour-night); }
+.hrg-courtyard-poster img,.hrg-courtyard-scene img { width:100%; display:block; aspect-ratio:8/5; height:auto; object-fit:cover; }
+.hrg-courtyard-poster figcaption { display:flex; justify-content:space-between; gap:8px; padding:.8rem 1rem; color:#f6f2e6; font-size:.68rem; letter-spacing:.12em; line-height:1.3; text-transform:uppercase; }
+.hrg-courtyard-label { color:#50584b; grid-column:2; font-size:.77rem; margin:0; }
+.hrg-courtyard-toolbar { display:flex; justify-content:space-between; gap:3px; padding:5px 9px; border-bottom:1px solid #f5f1e220; }
+.hrg-courtyard-modes { display:flex; }
+.hrg-courtyard-toolbar button,.hrg-courtyard-controls button { padding:0 12px; min-height:44px; min-width:44px; font-size:.82rem; font-weight:650; }
+.hrg-courtyard-controls button { display:flex; align-items:center; justify-content:center; }
+.hrg-courtyard-close span { font-size:1.1rem; margin-left:5px; }
+.hrg-courtyard-modes button[aria-pressed="true"], .hrg-courtyard-rooms button[aria-pressed="true"] { background:var(--tour-brass); color:#222b24; border-radius:2px; }
+.hrg-courtyard-caption { padding:.65rem 1rem; display:grid; grid-template-columns:minmax(0,1fr) minmax(72px,122px); gap:10px; align-items:center; }
+.hrg-courtyard-caption h3 { font-family:var(--hrg-display,Georgia,serif); color:#f6f2e6; font-size:clamp(1.65rem,2.8vw,2.8rem); line-height:1.1; margin:0 0 .23rem; }
+.hrg-courtyard-caption p { color:#dfdfd1; font-size:.93rem; line-height:1.45; margin:0; }
+.hrg-courtyard-number { color:#ead3a8; font-size:.66rem; letter-spacing:.15em; font-weight:750; }
+.hrg-courtyard-map { width:100%; }
+.hrg-courtyard-map svg { display:block; width:100%; height:auto; }
+.hrg-courtyard-controls { display:grid; grid-template-columns:auto minmax(0,1fr) auto; justify-items:center; gap:0; border-top:1px solid #f5f1e220; padding:4px; }
+.hrg-courtyard-controls button { padding-inline:7px; }
+.hrg-courtyard-rooms { display:flex; justify-content:center; gap:1px; flex-wrap:wrap; }
+.hrg-courtyard-loading,.hrg-courtyard-unavailable { display:grid; place-items:center; margin:0; aspect-ratio:8/5; padding:1rem; }
+@media (max-width:760px) {
+  .hrg-courtyard-grid { grid-template-columns:minmax(0,1fr); gap:13px; }
+  .hrg-courtyard-label { grid-column:1; }
+  .hrg-courtyard-rooms button { font-size:.76rem; }
+  .hrg-courtyard-caption p { font-size:.86rem; }
+}
+.hrg-courtyard-stage [role="region"] { scroll-margin-top:88px; }
+.hrg-courtyard-trigger:focus-visible { outline-color:#285347; }
+.hrg-courtyard-loading button { min-height:44px; padding:0 15px; text-decoration:underline; }
+/* A compact project reference stays visible without competing with the tour. */
+.hrg-home .hrg-courtyard + .hrg-project-preview { padding-top:clamp(18px,3vw,36px); }
+.hrg-home .hrg-courtyard + .hrg-project-preview figure { grid-template-columns:minmax(0,1fr) minmax(0,1.1fr); }
+.hrg-home .hrg-courtyard + .hrg-project-preview img { aspect-ratio:2/1; }
+@media (max-width:760px) {
+  .hrg-home .hrg-courtyard + .hrg-project-preview figure { grid-template-columns:minmax(0,1fr); gap:10px; }
+}

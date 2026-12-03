@@ -12,7 +12,7 @@ export default function StudioHero({ afterHero }) {
             <p className="hrg-hero-deck">Design it. Visualize it. Build it.</p>
           </div>
           <div className="hrg-hero-actions">
-            <p className="hrg-hero-detail">Explore a layout and see what your project could cost.</p>
+            <p className="hrg-hero-detail">Picture a backyard home for family. Explore a layout and see what it could cost.</p>
             <div className="hrg-button-row">
               <a href="#build" className="hrg-button hrg-button-primary">Build my project <ArrowUpRight size={17} aria-hidden="true" /></a>
               <a href="#virtual-build" className="inline-flex min-h-11 items-center gap-2 text-sm font-semibold underline underline-offset-4">
