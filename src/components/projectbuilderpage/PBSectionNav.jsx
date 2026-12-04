@@ -3,7 +3,7 @@ import { Link } from "react-router-dom";
 
 const ANCHOR_LINKS = [
   { label: "What We Handle", href: "#scopes" },
-  { label: "Project Builder", href: "#build" },
+  { label: "Project Builder", href: "#quote" },
   { label: "Virtual Build", href: "#virtual-build" },
   { label: "How It Works", href: "#how" },
 ];

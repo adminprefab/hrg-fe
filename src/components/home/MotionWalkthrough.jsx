@@ -33,10 +33,10 @@ export default function MotionWalkthrough() {
     <section className="hrg-motion-chapter" id="home-tour" aria-labelledby="hrg-motion-tour-title">
       <div className="hrg-motion-wrap hrg-motion-chapter-grid">
         <div>
-          <p className="hrg-motion-label">02 / Virtual Build</p>
-          <h2 id="hrg-motion-tour-title">See it before you build it.</h2>
-          <p className="hrg-motion-lead">Walk through Courtyard One, one of our illustrative concepts. Switch between the model and finished rooms to see what the lines on a drawing can become.</p>
-          <div className="hrg-motion-actions hrg-motion-tour-actions"><a className="hrg-motion-inline" href="#build">Start Project Builder</a><a className="hrg-motion-inline" href="#virtual-build">Preview your layout in 3D</a></div>
+          <p className="hrg-motion-label">Take a look inside</p>
+          <h2 id="hrg-motion-tour-title">Picture yourself here.</h2>
+          <p className="hrg-motion-lead">Step into Courtyard One, an illustrative home. Tap a room and see how it feels.</p>
+          <div className="hrg-motion-actions hrg-motion-tour-actions"><a className="hrg-motion-inline" href="#quote">Build my project</a><a className="hrg-motion-inline" href="/project-builder#virtual-build">Preview your layout in 3D</a></div>
         </div>
         <div ref={group} className="hrg-motion-tour">
           <div className="hrg-motion-frame">
@@ -44,7 +44,7 @@ export default function MotionWalkthrough() {
               alt={mode === "model" ? `Courtyard One ${rooms[room].name.toLowerCase()} model` : rooms[room].alt}
               onError={() => setFailed(imageKey)} loading="lazy" decoding="async" /> : <p className="hrg-motion-image-error" role="status">This view couldn’t load. Choose another room or view style.</p>}
           </div>
-          <div className="hrg-motion-tour-slider">
+          <div className="hrg-motion-tour-slider" hidden>
             <label htmlFor="hrg-motion-room" className="hrg-motion-label">Explore view</label>
             <input type="range" id="hrg-motion-room" aria-valuetext={rooms[room].name} min="0" max="3" value={room} onChange={(event) => selectRoom(Number(event.target.value))} />
             <span className="hrg-motion-label" aria-hidden="true">0{room + 1}/04</span>

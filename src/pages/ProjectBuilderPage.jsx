@@ -2,7 +2,8 @@ import React from "react";
 import PBHero from "@/components/projectbuilderpage/PBHero";
 import PBSectionNav from "@/components/projectbuilderpage/PBSectionNav";
 import PBWhatWeHandle from "@/components/projectbuilderpage/PBWhatWeHandle";
-import PBBuilderFlow from "@/components/projectbuilderpage/PBBuilderFlow";
+import AdvancedBuilder from "@/components/projectbuilderpage/AdvancedBuilder";
+import QuoteCart from "@/components/projectbuilderpage/QuoteCart";
 import PBHowItWorks from "@/components/projectbuilderpage/PBHowItWorks";
 
 export default function ProjectBuilderPage() {
@@ -10,8 +11,9 @@ export default function ProjectBuilderPage() {
     <div className="bg-background pb-20">
       <PBHero />
       <PBSectionNav />
+      <QuoteCart />
+      <AdvancedBuilder />
       <PBWhatWeHandle />
-      <PBBuilderFlow />
       <PBHowItWorks />
     </div>
   );

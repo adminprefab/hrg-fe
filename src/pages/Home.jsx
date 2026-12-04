@@ -1,19 +1,17 @@
 import React from "react";
 import StudioHero from "@/components/home/StudioHero";
 import MotionWalkthrough from "@/components/home/MotionWalkthrough";
-import MotionChapters from "@/components/home/MotionChapters";
+import BuildStory from "@/components/home/BuildStory";
 import MotionGallery from "@/components/home/MotionGallery";
 import { Link } from "react-router-dom";
 import PBSectionNav from "@/components/projectbuilderpage/PBSectionNav";
 import PBWhatWeHandle from "@/components/projectbuilderpage/PBWhatWeHandle";
-import PBBuilderFlow from "@/components/projectbuilderpage/PBBuilderFlow";
+import AdvancedBuilder from "@/components/projectbuilderpage/AdvancedBuilder";
+import QuoteCart from "@/components/projectbuilderpage/QuoteCart";
 import PBHowItWorks from "@/components/projectbuilderpage/PBHowItWorks";
 import PortfolioWalkthroughs from "@/components/portfolio/PortfolioWalkthroughs";
 import { pressCoverage } from "@/lib/pressCoverage";
-import { ADU_EXAMPLES } from "@/lib/references";
 import FaqSection from "@/components/home/FaqSection";
-
-const featuredProject = ADU_EXAMPLES[1];
 
 export default function Home() {
   return (
@@ -21,25 +19,8 @@ export default function Home() {
       <StudioHero afterHero={
         <>
           <MotionWalkthrough />
-          <section className="hrg-project-preview" aria-label="Featured architectural reference">
-            <figure className="hrg-wrap">
-              <img
-                src={featuredProject.img}
-                srcSet={`/references/adu-deck-560.webp 560w, ${featuredProject.img} 1000w`}
-                sizes="(max-width: 700px) calc(100vw - 36px), (max-width: 1408px) 48vw, 650px"
-                width="1000"
-                height="800"
-                alt={featuredProject.caption}
-                loading="lazy"
-                decoding="async"
-              />
-              <figcaption>
-                <span className="hrg-kicker">Architectural reference</span>
-                <h2>{featuredProject.caption}</h2>
-                <p>{featuredProject.description}</p>
-                <a href="#portfolio">Explore our work</a>
-              </figcaption>
-            </figure>
+          <BuildStory />
+          <div className="hrg-project-preview">
             {pressCoverage.length > 0 && (
               <nav aria-label="Published coverage" className="hrg-wrap hrg-project-press">
                 <span>In the press</span>
@@ -50,13 +31,13 @@ export default function Home() {
                 ))}
               </nav>
             )}
-          </section>
+          </div>
         </>
       } />
       <PBSectionNav home />
-      <PBBuilderFlow guided />
-      <MotionChapters />
       <MotionGallery />
+      <QuoteCart />
+      <AdvancedBuilder guided />
       <PortfolioWalkthroughs />
       <section id="publications" className="hrg-start" aria-labelledby="hrg-start-title">
         <div className="hrg-wrap hrg-start-panel">

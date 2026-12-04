@@ -85,3 +85,9 @@
 .hrg-motion-room-buttons button{min-height:44px}
 .hrg-motion-tour-actions{margin-top:.45rem;column-gap:16px}
 .hrg-motion-tour-actions .hrg-motion-inline{margin-top:0}
+.hrg-motion-hero h1{font-size:clamp(3rem,6.5vw,6.65rem);max-width:12.7ch;text-wrap:balance;letter-spacing:-.065em}
+.hrg-motion-hero .hrg-motion-film-link{border:0;text-decoration:underline;text-underline-offset:4px;padding-inline:5px}
+.hrg-motion-hero .hrg-motion-film-link:hover{background:transparent}
+.hrg-home .hrg-motion-label{font-family:"Helvetica Neue",Helvetica,Arial,sans-serif;font-size:.76rem}
+.hrg-motion-tour-slider[hidden]{display:none!important}
+@media(max-width:530px){.hrg-motion-hero h1{font-size:clamp(2.75rem,11.8vw,4rem);max-width:13ch}}

@@ -55,7 +55,7 @@ export default function Navbar() {
         </div>
         <div className="hrg-nav-actions">
           <div className="hrg-desktop-aux"><ThemeToggle /><a className="hrg-nav-link" href={selections}>Finish selections</a></div>
-          <Link className="hrg-button hrg-button-primary hrg-header-cta" to="/#build">Build my project <ArrowUpRight size={15} aria-hidden="true" /></Link>
+          <Link className="hrg-button hrg-button-primary hrg-header-cta" to="/#quote">Build my project <ArrowUpRight size={15} aria-hidden="true" /></Link>
           <button className="hrg-menu-toggle" id="hrg-menu-toggle" type="button" aria-label={mobileOpen ? "Close menu" : "Open menu"} aria-expanded={mobileOpen} aria-controls="hrg-mobile-menu" onClick={() => setMobileOpen(!mobileOpen)}>
             {mobileOpen ? <X size={21} /> : <Menu size={21} />}
           </button>
