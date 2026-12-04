@@ -1,6 +1,8 @@
 import React from "react";
 import StudioHero from "@/components/home/StudioHero";
-import HomeWalkthrough from "@/components/home/HomeWalkthrough";
+import MotionWalkthrough from "@/components/home/MotionWalkthrough";
+import MotionChapters from "@/components/home/MotionChapters";
+import MotionGallery from "@/components/home/MotionGallery";
 import { Link } from "react-router-dom";
 import PBSectionNav from "@/components/projectbuilderpage/PBSectionNav";
 import PBWhatWeHandle from "@/components/projectbuilderpage/PBWhatWeHandle";
@@ -18,7 +20,7 @@ export default function Home() {
     <div className="hrg-home bg-background">
       <StudioHero afterHero={
         <>
-          <HomeWalkthrough />
+          <MotionWalkthrough />
           <section className="hrg-project-preview" aria-label="Featured architectural reference">
             <figure className="hrg-wrap">
               <img
@@ -53,6 +55,8 @@ export default function Home() {
       } />
       <PBSectionNav home />
       <PBBuilderFlow guided />
+      <MotionChapters />
+      <MotionGallery />
       <PortfolioWalkthroughs />
       <section id="publications" className="hrg-start" aria-labelledby="hrg-start-title">
         <div className="hrg-wrap hrg-start-panel">
