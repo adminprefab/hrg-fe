@@ -16,12 +16,11 @@ export default function MotionGallery() {
     <div className="hrg-motion-wrap">
       <p className="hrg-motion-label">06 / Portfolio</p>
       <h2 id="hrg-motion-gallery-title">Find your starting point.</h2>
-      <p className="hrg-motion-lead">From compact plans to larger homes and additions, start with how you want to live. Explore a few design directions below.</p>
+      <p className="hrg-motion-lead">From compact plans to larger homes and additions, start with how you want to live. These design studies show what prefab can look like.</p>
       <div className="hrg-motion-gallery-grid">
         {directions.map(([key,title]) => <figure key={key} className="hrg-motion-visual">
           <div className="hrg-motion-frame">
             <img src={`/references/${key}.webp`} alt={title} width="1000" height="800" loading="lazy" decoding="async" />
-            <span className="hrg-motion-badge">Illustrative concept</span>
           </div>
           <figcaption className="hrg-motion-label">{title}</figcaption>
         </figure>)}

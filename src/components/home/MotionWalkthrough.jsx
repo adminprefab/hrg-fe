@@ -43,7 +43,6 @@ export default function MotionWalkthrough() {
             {failed!==imageKey ? <img key={imageKey} src={`/virtual-build/courtyard/${rooms[room].key}-${mode}.webp`} width="1120" height="700"
               alt={mode === "model" ? `Courtyard One ${rooms[room].name.toLowerCase()} model` : rooms[room].alt}
               onError={() => setFailed(imageKey)} loading="lazy" decoding="async" /> : <p className="hrg-motion-image-error" role="status">This view couldn’t load. Choose another room or view style.</p>}
-            <span className="hrg-motion-badge">Illustrative concept</span>
           </div>
           <div className="hrg-motion-tour-slider">
             <label htmlFor="hrg-motion-room" className="hrg-motion-label">Explore view</label>

@@ -105,7 +105,7 @@ function Chapter({ data }) {
             <div className="hrg-motion-frame hrg-motion-canvas-frame" ref={frame}>
               {!ready && <img src={data.image} alt="" loading="lazy" decoding="async" />}
               <canvas ref={canvas} role="img" aria-label={data.alt} style={{visibility:ready?"visible":"hidden"}} />
-              <span className="hrg-motion-badge">Illustrative concept</span>
+              {ready && <span className="hrg-motion-badge">Illustrative concept</span>}
             </div>
             <div className="hrg-motion-tour-slider">
               <label className="hrg-motion-label" htmlFor={`hrg-motion-scrub-${data.key}`}>{data.slider}</label>
