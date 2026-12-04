@@ -31,7 +31,7 @@ export default function StudioHero({ afterHero }) {
             </div>
           </div>
           <figure className="hrg-motion-visual">
-            <div className="hrg-motion-frame"><img src="/assets/hero.webp" alt="Illustrative panelized home with pale siding and tall windows" width="1360" height="850" /><span className="hrg-motion-badge">Illustrative concept</span></div>
+            <div className="hrg-motion-frame"><img src="/assets/hero.webp" alt="Illustrative panelized home with pale siding and tall windows" width="1360" height="850" /></div>
             <figcaption className="hrg-motion-label"><span>Panelized prefab concept</span><span>HRG Design Studio</span></figcaption>
           </figure>
         </div>
