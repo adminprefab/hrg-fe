@@ -57,7 +57,7 @@ export default function PBHero() {
           className="mt-10 flex flex-wrap items-center gap-6"
         >
           <a
-            href="#build"
+            href="#quote"
             className="inline-flex items-center gap-2 bg-primary text-primary-foreground px-8 py-4 rounded-md font-semibold tracking-wide uppercase text-sm hover:bg-primary/90 transition-colors"
           >
             Start with my property

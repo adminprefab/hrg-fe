@@ -22,17 +22,17 @@ export default function StudioHero({ afterHero }) {
       <section className="hrg-motion-hero" aria-labelledby="hrg-home-title">
         <div className="hrg-motion-wrap hrg-motion-hero-grid">
           <div>
-            <p className="hrg-motion-label">HRG Prefab / Design + Delivery</p>
-            <h1 id="hrg-home-title">Prefab.<br /><em>Built around you.</em></h1>
-            <p className="hrg-motion-lead">A new home, an addition or a backyard ADU. HRG coordinates planning, engineering, permitting and prefab delivery. Your licensed contractor handles the build.</p>
+            <p className="hrg-motion-label">Prefab homes, additions &amp; ADUs</p>
+            <h1 id="hrg-home-title">Make room for <em>the life you want.</em></h1>
+            <p className="hrg-motion-lead">Bring family closer. Find a quiet place to work. Or build a home that finally feels like yours. We’ll help you see what’s possible.</p>
             <div className="hrg-motion-actions">
-              <a href="#home-tour" className="hrg-motion-btn hrg-motion-primary">Explore Virtual Build</a>
-              <button ref={opener} className="hrg-motion-btn" type="button" onClick={openFilm}><Play size={13} fill="currentColor" aria-hidden="true" /> Watch the film</button>
+              <a href="#quote" className="hrg-motion-btn hrg-motion-primary">Build my project</a>
+              <button ref={opener} className="hrg-motion-btn hrg-motion-film-link" type="button" onClick={openFilm}><Play size={13} fill="currentColor" aria-hidden="true" /> Watch the film</button>
             </div>
           </div>
           <figure className="hrg-motion-visual">
             <div className="hrg-motion-frame"><img src="/assets/hero.webp" alt="Illustrative panelized home with pale siding and tall windows" width="1360" height="850" /></div>
-            <figcaption className="hrg-motion-label"><span>Panelized prefab concept</span><span>HRG Design Studio</span></figcaption>
+            <figcaption className="hrg-motion-label"><span>Panelized prefab concept</span></figcaption>
           </figure>
         </div>
       </section>
@@ -46,7 +46,7 @@ export default function StudioHero({ afterHero }) {
           if (event.clientX < bounds.left || event.clientX > bounds.right || event.clientY < bounds.top || event.clientY > bounds.bottom) event.currentTarget.close();
         }}>
         <div className="hrg-motion-film-head">
-          <div><strong id="hrg-motion-film-title">HRG Prefab / The film</strong><br /><small>Illustrative concept</small></div>
+          <div><strong id="hrg-motion-film-title">HRG Prefab / The film</strong></div>
           <button type="button" className="hrg-motion-btn" aria-label="Close film" onClick={() => dialog.current?.close()}><X size={15} aria-hidden="true" /> Close</button>
         </div>
         {filmOpen && <figure><HeroFilm /></figure>}
