@@ -24,7 +24,7 @@ export default function PlanningGuides() {
    </dl>
  </section>}{guide.sections.map(([title, paragraphs]) => <section className="mb-12" key={title}><h2 className="font-heading text-2xl font-semibold mb-4">{title}</h2>{paragraphs.map(p => <p className="mb-4 leading-relaxed text-foreground/80" key={p}>{p}</p>)}</section>)}{guide.sources?.length ? <section className="mb-12"><h2 className="font-heading text-2xl font-semibold mb-4">Official sources</h2><p className="mb-4">{guide.sourceNote || "Reviewed November 15, 2026. Confirm current scope with each provider."}</p><ul className="list-disc pl-6 space-y-2">{guide.sources.map(([label,href])=><li key={href}><a className="underline break-words" href={href}>{label}</a></li>)}</ul></section> : null}
  {["prefab-adu-cost", "prefab-adu-kits-own-contractor", "san-diego-backyard-home-planning", "los-angeles-backyard-home-planning", "inland-empire-backyard-home-planning", "miami-dade-backyard-home-planning"].includes(guide.slug) &&
-    <p className="mb-10"><a className="underline" href="/project-builder#build">Estimate my ADU materials, delivery and site work in Project Builder</a></p>}
+    <p className="mb-10"><Link className="underline" to="/project-builder?type=adu#estimate">Get a starting backyard home estimate</Link><br/><a className="underline" href="/project-builder#build">Use the advanced calculator</a></p>}
  </article> : null}
  {(!guide || guide.slug.endsWith("backyard-home-planning")) && <nav aria-label="Regional backyard home guides" className="mb-12 rounded-xl border border-border bg-background p-5 md:p-7">
    <h2 className="font-heading text-2xl font-semibold mb-2">Planning in your area</h2>

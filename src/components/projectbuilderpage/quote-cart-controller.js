@@ -1,7 +1,7 @@
 import { buildProject, money, PRICING } from '@/lib/projectPricing';
 import { priceRange } from '@/lib/finishPricing';
 import {createLead,sendLeadEmail,trackLead} from "@/lib/leadEmail";
-export function mountQuoteCart(section) {
+export function mountQuoteCart(section, initial = {}) {
 const abort=new AbortController();
 const on=(target,event,fn)=>target.addEventListener(event,fn,{signal:abort.signal});
 const $=(s)=>section.querySelector(s);
@@ -126,6 +126,15 @@ on(input('send'),'click',async()=>{
     input('send').disabled=false;
   }finally{sending=false;}
 });
+if(initial.projectType)input('type').value=initial.projectType;
+if(initial.sf)input('size').value=initial.sf;
+for(const field of ['slope','plumbing','drawings','permits']) {
+  if(initial.siteAnswers?.[field]) input(field).value=initial.siteAnswers[field];
+}
 input('enabled').disabled=false;
+for(const name of initial.scope||[]) {
+  const control=section.querySelector(`[data-scope="${name}"]`);
+  if(control)control.click();
+}
 return ()=>abort.abort();
 }

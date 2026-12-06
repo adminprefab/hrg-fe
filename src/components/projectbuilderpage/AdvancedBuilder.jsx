@@ -9,6 +9,8 @@ export default function AdvancedBuilder({guided=false}) {
   useEffect(()=>{
     if(!legacy.has(hash)||!container.current)return;
     container.current.open=true;
+    const frame=requestAnimationFrame(()=>document.getElementById(hash.slice(1))?.scrollIntoView({block:"start",behavior:"instant"}));
+    return ()=>cancelAnimationFrame(frame);
   },[hash]);
   return <details className="hrg-legacy-builder" ref={container}>
     <summary>Open detailed calculator and 3D preview</summary>

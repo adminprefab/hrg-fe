@@ -1,10 +1,16 @@
 import React,{useEffect,useRef} from "react";
+import {useLocation} from "react-router-dom";
+import {estimatePreset,projectTypes} from "@/lib/experience";
 import {mountQuoteCart} from "./quote-cart-controller";
 import "./quote-cart.css";
 
 export default function QuoteCart() {
   const root=useRef(null);
-  useEffect(()=>mountQuoteCart(root.current),[]);
+  const {search}=useLocation();
+  useEffect(()=>{
+    const {type,sf,scope,siteAnswers}=estimatePreset(search);
+    return mountQuoteCart(root.current,{projectType:projectTypes[type],sf,scope,siteAnswers});
+  },[search]);
   return (
 <section className="contact q-section" ref={root} id="quote" aria-labelledby="q-title">
   <div className="shell q-shell">
@@ -48,7 +54,7 @@ export default function QuoteCart() {
           <ul id="q-choices" className="q-choices">
             <li><div><strong>Prefab materials &amp; delivery</strong><span>The building package delivered to the property.</span></div><button className="btn ghost" type="button" data-scope="materials" aria-pressed="false" aria-label="Add prefab materials and delivery">Add to quote</button></li>
             <li><div><strong>Plans &amp; permits</strong><span>Help with drawings, engineering and permit coordination.</span></div><button className="btn ghost" type="button" data-scope="planning" aria-pressed="false" aria-label="Add plans and permits">Add to quote</button></li>
-            <li><div><strong>Site work &amp; assembly</strong><span>A planning allowance htmlFor the licensed contractor you hire separately.</span></div><button className="btn ghost" type="button" data-scope="site" aria-pressed="false" aria-label="Add site work and assembly">Add to quote</button></li>
+            <li><div><strong>Site work &amp; assembly</strong><span>A planning allowance for the licensed contractor you hire separately.</span></div><button className="btn ghost" type="button" data-scope="site" aria-pressed="false" aria-label="Add site work and assembly">Add to quote</button></li>
           </ul>
           <p id="q-scope-status" className="q-note" role="status">No items added.</p>
           <div className="q-actions"><button className="btn primary" type="button" id="q-review" disabled>Review my quote cart</button><button className="q-text" type="button" data-go-step="1">Back to property</button></div>
@@ -57,7 +63,7 @@ export default function QuoteCart() {
           <h3 id="q-review-title" tabIndex="-1">Review your quote cart.</h3>
           <p id="q-property-summary" className="q-summary"></p>
           <ul id="q-line-items" className="q-lines"></ul>
-          <div className="q-budget"><span>Starting budget htmlFor selected items</span><strong id="q-range"></strong></div>
+          <div className="q-budget"><span>Starting budget for selected items</span><strong id="q-range"></strong></div>
           <p className="q-note">Budget uses HRG’s standard rates, your size and your answers. It does not verify what’s allowed at this address. Local fees, site conditions and contractor bids still need review.</p>
           <label className="q-goal">What do you want next?<select id="q-goal"><option>Planning estimate</option><option>Project proposal</option></select></label>
           <div className="q-actions"><button className="btn primary" type="button" id="q-prepare">Prepare my request</button><button className="q-text" type="button" data-go-step="2">Edit quote cart</button></div>

@@ -1,24 +1,23 @@
 import React from "react";
 import StudioHero from "@/components/home/StudioHero";
-import MotionWalkthrough from "@/components/home/MotionWalkthrough";
 import BuildStory from "@/components/home/BuildStory";
-import MotionGallery from "@/components/home/MotionGallery";
+import { Examples, HomeQuickStart, ProjectTrackingSample } from "@/components/experience/Experience";
 import { Link } from "react-router-dom";
 import PBSectionNav from "@/components/projectbuilderpage/PBSectionNav";
 import PBWhatWeHandle from "@/components/projectbuilderpage/PBWhatWeHandle";
 import AdvancedBuilder from "@/components/projectbuilderpage/AdvancedBuilder";
 import QuoteCart from "@/components/projectbuilderpage/QuoteCart";
 import PBHowItWorks from "@/components/projectbuilderpage/PBHowItWorks";
-import PortfolioWalkthroughs from "@/components/portfolio/PortfolioWalkthroughs";
 import { pressCoverage } from "@/lib/pressCoverage";
 import FaqSection from "@/components/home/FaqSection";
 
 export default function Home() {
   return (
-    <div className="hrg-home bg-background">
+    <div className="hrg-home hrgx-home bg-background">
       <StudioHero afterHero={
         <>
-          <MotionWalkthrough />
+          <Examples featured />
+          <HomeQuickStart />
           <BuildStory />
           <div className="hrg-project-preview">
             {pressCoverage.length > 0 && (
@@ -35,10 +34,14 @@ export default function Home() {
         </>
       } />
       <PBSectionNav home />
-      <MotionGallery />
       <QuoteCart />
       <AdvancedBuilder guided />
-      <PortfolioWalkthroughs />
+      <ProjectTrackingSample />
+      <section id="builders" className="hrgx hrgx-block">
+        <p className="hrgx-label">For builders</p><h2>Materials priced <em>to your plans.</em></h2>
+        <p>Already have drawings? Get a prefab materials package priced to the set you’re building from.</p>
+        <Link className="hrgx-link" to="/contact">Contact HRG about a builder package</Link>
+      </section>
       <section id="publications" className="hrg-start" aria-labelledby="hrg-start-title">
         <div className="hrg-wrap hrg-start-panel">
           <div>
