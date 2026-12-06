@@ -54,7 +54,6 @@ export default function HomeWalkthrough() {
             </figure>
           )}
         </div>
-        <p className="hrg-courtyard-label">Illustrative concept. Not a completed project, permit plan or construction drawing.</p>
       </div>
     </section>
   );

@@ -68,11 +68,9 @@ export default function WhyHRG() {
           >
             <ClickableImage
               src={IMG.prefab}
-              alt="Illustrative modern home exterior"
-              label="Illustrative architecture photograph"
+              alt="Modern home exterior"
               className="w-full h-80"
             />
-            <p className="mt-2 text-xs text-foreground/60">Illustrative architecture photograph.</p>
           </motion.div>
         </div>
       </section>

@@ -145,7 +145,6 @@ export default function ConceptScene() {
         {unavailable && <p className="hrg-tours__fallback" role="status">This device can’t display the 3D model. The portfolio photo tours above still work.</p>}
       </div>
       <div className="hrg-tours__description">
-        <p className="hrg-tours__kind">Illustrative 3D concept</p>
         <div aria-live="polite" aria-atomic="true">
           <p className="hrg-tours__counter">0{stop + 1} / 0{viewpoints.length}</p>
           <h3>{viewpoints[stop].title}</h3>

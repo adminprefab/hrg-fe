@@ -9,6 +9,7 @@ const SITE_LINKS = [
   { label: "FAQs", to: "/faq" },
   { label: "How it works", to: "/how-it-works" },
   { label: "Services", to: "/services" },
+  { label: "Builder material packages", to: "/builders" },
   { label: "Most Popular", to: "/adu-models" },
   { label: "Builds", to: "/collection" },
   { label: "Finishes", to: "/finishes" },

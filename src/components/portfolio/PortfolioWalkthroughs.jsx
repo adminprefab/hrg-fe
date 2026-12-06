@@ -46,7 +46,7 @@ export default function PortfolioWalkthroughs({ showReferenceLink = true }) {
             </figure>
             <div className="hrg-tours__description">
               <div aria-live="polite" aria-atomic="true">
-                <p className="hrg-tours__kind">{current.concept ? "Concept render · Illustrative design" : "Project photo"}</p>
+                <p className="hrg-tours__kind">{current.concept ? "Concept render" : "Project photo"}</p>
                 <p className="hrg-tours__counter">{String(stop + 1).padStart(2, "0")} / {String(total).padStart(2, "0")}</p>
                 <h3>{current.caption}</h3>
                 <p>{current.description}</p>
