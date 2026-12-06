@@ -6,11 +6,11 @@ import "./quote-cart.css";
 
 export default function QuoteCart() {
   const root=useRef(null);
-  const {search,hash}=useLocation();
+  const {search}=useLocation();
   useEffect(()=>{
-    const {type,sf,scope,siteAnswers}=hash==='#quote'?estimatePreset(search):{};
+    const {type,sf,scope,siteAnswers}=estimatePreset(search);
     return mountQuoteCart(root.current,{projectType:projectTypes[type],sf,scope,siteAnswers});
-  },[search,hash]);
+  },[search]);
   return (
 <section className="contact q-section" ref={root} id="quote" aria-labelledby="q-title">
   <div className="shell q-shell">

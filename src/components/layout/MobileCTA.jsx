@@ -13,10 +13,10 @@ export default function MobileCTA() {
   return (
     <div className="fixed bottom-0 inset-x-0 z-40 lg:hidden bg-brand-dark/95 backdrop-blur-sm border-t border-white/10 p-3 pb-[max(0.75rem,env(safe-area-inset-bottom))]">
       <Link
-        to="/#quote"
+        to="/project-builder#estimate"
         className="block w-full text-center bg-primary text-primary-foreground px-5 py-3.5 rounded-md font-semibold uppercase tracking-wide text-sm"
       >
-        Start With My Property
+        Get a starting estimate
       </Link>
     </div>
   );

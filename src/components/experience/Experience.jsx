@@ -16,7 +16,7 @@ export function WorkIntro({label='Our work'}) {
   </HeroTitle></section>;
 }
 export function Examples({featured=false}) {
-  return <section className="hrgx hrgx-block" id={featured?'portfolio-highlights':'examples'}>
+  return <section className="hrgx hrgx-block" id={featured?'portfolio':'examples'}>
     <div className="hrgx-section-title"><div><p className="hrgx-label">{featured?'From the portfolio':'Project examples'}</p><h2>Find a space <em>you can picture.</em></h2></div>{featured?
       <Link className="hrgx-link" to="/references">View the full portfolio</Link>:<p>Start with the example’s approximate size. This estimates a similar scope, not what the pictured project cost.</p>}</div>
     <div className="hrgx-grid">{(featured?mainExamples:projectExamples).map(p=>
