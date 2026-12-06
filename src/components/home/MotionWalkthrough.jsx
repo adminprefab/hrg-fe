@@ -35,7 +35,7 @@ export default function MotionWalkthrough() {
         <div>
           <p className="hrg-motion-label">Take a look inside</p>
           <h2 id="hrg-motion-tour-title">Picture yourself here.</h2>
-          <p className="hrg-motion-lead">Step into Courtyard One, an illustrative home. Tap a room and see how it feels.</p>
+          <p className="hrg-motion-lead">Step into Courtyard One. Tap a room and see how it feels.</p>
           <div className="hrg-motion-actions hrg-motion-tour-actions"><a className="hrg-motion-inline" href="#quote">Build my project</a><a className="hrg-motion-inline" href="/project-builder#virtual-build">Preview your layout in 3D</a></div>
         </div>
         <div ref={group} className="hrg-motion-tour">

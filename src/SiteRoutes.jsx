@@ -9,6 +9,7 @@ import About from '@/pages/About';
 import Services from '@/pages/Services';
 import Projects from '@/pages/Projects';
 import Testimonials from '@/pages/Testimonials';
+import BuilderMaterialPackage from '@/pages/BuilderMaterialPackage';
 import Contact from '@/pages/Contact';
 import Collection from '@/pages/Collection';
 import ADUModels from '@/pages/ADUModels';
@@ -40,6 +41,7 @@ export default function SiteRoutes() {
         <Route path="/guides/:slug" element={<PlanningGuides />} />
         <Route path="/faq" element={<FAQ />} />
         <Route path="/about" element={<About />} />
+        <Route path="/builders" element={<BuilderMaterialPackage />} />
         <Route path="/services" element={<Services />} />
         <Route path="/projects" element={<Projects />} />
         <Route path="/testimonials" element={<Testimonials />} />

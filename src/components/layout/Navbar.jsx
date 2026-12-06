@@ -7,6 +7,7 @@ import BrandMark from "./BrandMark";
 const primary = [
   { label: "Our work", to: "/references" },
   { label: "How it works", to: "/how-it-works" },
+  { label: "For builders", to: "/builders" },
 ];
 const explore = [
   { label: "Most popular models", to: "/adu-models" },

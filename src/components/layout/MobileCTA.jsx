@@ -5,7 +5,7 @@ export default function MobileCTA() {
   const { pathname, search } = useLocation();
 
   // The homepage hosts the project builder and shows its own live budget bar.
-  if (pathname === "/" || pathname === "/project-builder") return null;
+  if (pathname === "/" || pathname === "/project-builder" || pathname === "/builders") return null;
   // "Build yours" and the builder it hands a model to have their own price bar and form;
   // this button would send the visitor to a blank builder and lose their choices.
   if (pathname.endsWith("/build") || pathname === "/finishes" || (pathname === "/see-what-fits" && search.includes("model="))) return null;

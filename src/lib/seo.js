@@ -3,6 +3,7 @@ import { buildCollections } from './collectionData';
 export const SITE_URL = 'https://www.hrgprefab.com';
 const rows = [
   ['/', 'Prefab ADUs, Additions & Building Materials', 'Plan a backyard home, guest house, prefab ADU or addition with HRG Prefab. Compare materials and site costs, explore floor plans and preview your project in 3D.'],
+  ['/builders', 'Site-Specific Material Packages for Builders', 'Send HRG your plans and jobsite to price a material package, compare delivered costs across sites and review applicable SIP or light-gauge steel wall options.'],
   ['/about', 'About HRG Prefab & The Home Remodel Group', 'HRG Prefab is the prefab division of The Home Remodel Group. Learn about our panelized materials, project coordination and homeowner-hired contractor model.'],
   ['/services', 'Prefab ADU Design, Permits & Materials', 'Explore HRG services for detached ADUs and additions, from feasibility and design to permitting, prefab materials and installation coordination.'],
   ['/projects', 'Prefab ADU & Addition Projects', 'Explore HRG prefab project examples and design ideas for backyard living spaces and additions. Start planning what fits your property.'],
@@ -26,6 +27,7 @@ const rows = [
   ['/terms-conditions', 'Terms & Conditions', 'Read the terms and conditions for using the HRG Prefab website and its project planning tools.'],
 ];
 export const seoPages = Object.fromEntries(rows.map(([path, title, description]) => [path, { title: `${title} | HRG Prefab`, description }]));
+seoPages['/builders'].image = SITE_URL + '/assets/builder-package/duplex.webp';
 seoPages['/guides'] = { title: 'Prefab ADU Planning Guides | HRG Prefab', description: 'Understand prefab ADU budgets, compare materials-only and coordinated scopes, and prepare for a property review with HRG Prefab.' };
 for (const guide of planningGuides) seoPages[`/guides/${guide.slug}`] = { title: `${guide.title} | HRG Prefab`, description: guide.description };
 for (const collection of Object.values(buildCollections)) {
