@@ -19,7 +19,7 @@ const rows = [
   ['/pools', 'Prefab Pool Collection & Backyard Designs', 'Explore HRG pool models, dimensions, equipment and backyard design options. Request a quote for your selected pool and property.'],
   ['/why-hrg', 'Why Choose HRG Prefab', 'Learn about the HRG approach to prefab building materials, project planning and coordination for ADUs, additions and homes.'],
   ['/references', 'HRG Project References & Our Work', 'Explore prefab ADUs and backyard studios. HRG coordinates design, approvals, materials and delivery; owners hire licensed contractors for construction.'],
-  ['/project-builder', 'Prefab ADU Project Budget Builder', 'Choose your property, size and scope to estimate a prefab project budget. Separate building materials, site work and optional services.'],
+  ['/project-builder', 'Prefab Home, Addition & ADU Cost Calculator', 'Get a starting prefab budget by size and scope without sharing your email. Compare materials and delivery, permit coordination and contractor work separately.'],
   ['/faq', 'Prefab ADU Costs, Permits & Project FAQs', 'Get clear answers about prefab ADU materials pricing, permits, contractors, project timelines, financing and what fits on your property.'],
   ['/materials-warranty', 'Limited Materials Warranty', 'Read HRG Prefab’s materials warranty for delivery errors, factory defects and installation workmanship. Download the one-page warranty or find out how to make a claim.'],
   ['/privacy-policy', 'Privacy Policy', 'Read the HRG Prefab privacy policy and how information submitted through our website is handled.'],
@@ -41,8 +41,6 @@ for (const collection of Object.values(buildCollections)) {
     if (collection.buildable) seoPages[`${modelPath}/build`] = { title: `Configure ${model.id} Finishes | HRG Prefab`, description: `Choose finishes and options for the ${model.name} and review your planning estimate.`, canonicalPath: modelPath, noindex: true };
   }
 }
-// The standalone builder repeats the homepage builder; consolidate search signals.
-seoPages["/project-builder"].canonicalPath = "/";
 
 export function pageSeo(pathname) {
   const path = pathname.replace(/\/$/, '') || '/';

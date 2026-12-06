@@ -1,5 +1,5 @@
 import React from "react";
-import PBHero from "@/components/projectbuilderpage/PBHero";
+import { StartingBudget } from "@/components/experience/Experience";
 import PBSectionNav from "@/components/projectbuilderpage/PBSectionNav";
 import PBWhatWeHandle from "@/components/projectbuilderpage/PBWhatWeHandle";
 import AdvancedBuilder from "@/components/projectbuilderpage/AdvancedBuilder";
@@ -9,7 +9,7 @@ import PBHowItWorks from "@/components/projectbuilderpage/PBHowItWorks";
 export default function ProjectBuilderPage() {
   return (
     <div className="bg-background pb-20">
-      <PBHero />
+      <StartingBudget />
       <PBSectionNav />
       <QuoteCart />
       <AdvancedBuilder />

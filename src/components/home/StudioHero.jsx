@@ -1,3 +1,4 @@
+import { Link } from "react-router-dom";
 import React, { useRef, useState } from "react";
 import { Play, X } from "lucide-react";
 import HeroFilm from "@/components/home/HeroFilm";
@@ -23,15 +24,16 @@ export default function StudioHero({ afterHero }) {
         <div className="hrg-motion-wrap hrg-motion-hero-grid">
           <div>
             <p className="hrg-motion-label">Prefab homes, additions &amp; ADUs</p>
-            <h1 id="hrg-home-title">Make room for <em>the life you want.</em></h1>
-            <p className="hrg-motion-lead">Bring family closer. Find a quiet place to work. Or build a home that finally feels like yours. We’ll help you see what’s possible.</p>
+            <h1 id="hrg-home-title">See what you could build. <em>Know what it could cost.</em></h1>
+            <p className="hrg-motion-lead">Room for a parent. A place to start over. A home of your own. Explore the possibilities and get a starting budget before you share your email.</p>
             <div className="hrg-motion-actions">
-              <a href="#quote" className="hrg-motion-btn hrg-motion-primary">Build my project</a>
+              <Link to="/project-builder#estimate" className="hrg-motion-btn hrg-motion-primary">Get a starting estimate</Link>
+              <Link to="/references" className="hrg-motion-btn">Explore the work</Link>
               <button ref={opener} className="hrg-motion-btn hrg-motion-film-link" type="button" onClick={openFilm}><Play size={13} fill="currentColor" aria-hidden="true" /> Watch the film</button>
             </div>
           </div>
           <figure className="hrg-motion-visual">
-            <div className="hrg-motion-frame"><img src="/assets/hero.webp" alt="Illustrative panelized home with pale siding and tall windows" width="1360" height="850" /></div>
+            <div className="hrg-motion-frame"><img src="/assets/hero.webp" alt="Panelized home design with pale siding and tall windows" width="1360" height="850" /></div>
             <figcaption className="hrg-motion-label"><span>Panelized prefab concept</span></figcaption>
           </figure>
         </div>
