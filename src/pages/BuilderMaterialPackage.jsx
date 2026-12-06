@@ -19,7 +19,7 @@ function PricingRequest() {
   const resultHeading = useRef(null);
   const firstSite = useRef(null);
 
-  function openDraft(event) {
+  function prepareDraft(event) {
     event.preventDefault();
     const form = event.currentTarget;
     const data = new FormData(form);
@@ -53,7 +53,6 @@ function PricingRequest() {
     setDraft({ href, text: "To: " + salesEmail + "\nSubject: " + subject + "\n\n" + body });
     setCopyStatus("");
     window.requestAnimationFrame(() => resultHeading.current?.focus());
-    window.location.href = href;
   }
 
   async function copyRequest() {
@@ -76,7 +75,7 @@ function PricingRequest() {
         <a className="bp-mail" href={"mailto:" + salesEmail}>{salesEmail}</a>
       </div>
       <div>
-        <form hidden={Boolean(draft)} onSubmit={openDraft}>
+        <form hidden={Boolean(draft)} onSubmit={prepareDraft}>
           <label>Project location<input ref={firstSite} name="site" required maxLength={200} placeholder="Street address or city and state" onInput={event => event.currentTarget.setCustomValidity("")} /></label>
           <button className="bp-text-button" type="button" aria-controls="bp-site-b" aria-expanded={compare} onClick={() => setCompare(!compare)}>{compare ? "Remove second site" : "Compare a second site"}</button>
           <label id="bp-site-b" hidden={!compare}>Second location<input name="secondSite" disabled={!compare} maxLength={200} placeholder="Street address or city and state" /></label>
@@ -90,13 +89,13 @@ function PricingRequest() {
             <label>Wall preference<select name="wall" defaultValue=""><option value="">Use my plans</option><option>Help me compare wall systems</option><option>Open-panel SIP</option><option>Closed-panel SIP</option><option>Light-gauge steel wall panels</option></select></label>
             <label>Procurement timing<input name="timing" maxLength={90} placeholder="When do you expect to buy?" /></label>
           </details>
-          <p className="bp-hint">Opens a draft in your email app. {shareLink ? "Review the plan link and send when ready." : "Attach your drawings there and send when ready."}</p>
-          <button className="bp-cta" type="submit">Open my email draft <ArrowUpRight size={17} /></button>
+          <p className="bp-hint">Review the draft, then open your email app or copy the request. {shareLink ? "Your plan link will be included." : "Attach your drawings before sending."}</p>
+          <button className="bp-cta" type="submit">Prepare my email draft <ArrowUpRight size={17} /></button>
         </form>
         {draft && <div className="bp-result">
           <h3 tabIndex={-1} ref={resultHeading}>Your request is ready.</h3>
           <p>{shareLink ? "Review your details" : "Attach your drawings"} in your email app and send to {salesEmail}. If the app stays closed, copy the request below.</p>
-          <button type="button" onClick={() => { window.location.href = draft.href; }} className="bp-cta">Open email app <ArrowUpRight size={17} /></button>
+          <button type="button" onClick={() => window.open(draft.href, "_blank", "noopener,noreferrer")} className="bp-cta">Open email app <ArrowUpRight size={17} /></button>
           <label>Request text<textarea readOnly rows={6} ref={textArea} value={draft.text} /></label>
           <button type="button" onClick={copyRequest} className="bp-text-button">Copy request</button>
           <span role="status">{copyStatus}</span>
