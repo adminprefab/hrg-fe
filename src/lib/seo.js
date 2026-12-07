@@ -3,6 +3,7 @@ import { adminContact } from './contacts.js';
 import { buildCollections } from './collectionData';
 export const SITE_URL = 'https://www.hrgprefab.com';
 const rows = [
+  ['/build-package', 'Prefab Building Materials Packages for Contractors & Developers', 'Source panelized prefab building materials priced to your architectural plans. Review SIP options, specifications, delivery and contractor responsibilities with HRG.'],
   ['/', 'Prefab ADUs, Additions & Building Materials', 'Plan a backyard home, guest house, prefab ADU or addition with HRG Prefab. Compare materials and site costs, explore floor plans and preview your project in 3D.'],
   ['/about', 'About HRG Prefab & The Home Remodel Group', 'HRG Prefab is the prefab division of The Home Remodel Group. Learn about our panelized materials, project coordination and homeowner-hired contractor model.'],
   ['/services', 'Prefab ADU Design, Permits & Materials', 'Explore HRG services for detached ADUs and additions, from feasibility and design to permitting, prefab materials and installation coordination.'],
@@ -52,6 +53,7 @@ export function structuredData(page) {
   const organization = { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'HRG Prefab', parentOrganization: { '@id': 'https://thehomeremodelgroup.com/#organization', '@type': 'Organization', name: 'The Home Remodel Group', url: 'https://thehomeremodelgroup.com/' }, url: `${SITE_URL}/`, logo: `${SITE_URL}/assets/hrg-wordmark.svg`, telephone: adminContact.tel, email: 'sales@hrgprefab.com' };
   const graph = [organization, { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'HRG Prefab', url: `${SITE_URL}/`, publisher: { '@id': organization['@id'] } }, { '@type': 'WebPage', '@id': `${page.url}#webpage`, url: page.url, name: page.title, description: page.description, isPartOf: { '@id': `${SITE_URL}/#website` } }];
   if (page.path !== '/' && !page.noindex) graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` }, { '@type': 'ListItem', position: 2, name: page.title.replace(' | HRG Prefab', ''), item: page.url }] });
+  if (page.path === '/build-package') graph.push({ '@type': 'Service', name: 'HRG Build Package', serviceType: 'Plan-based prefab building materials procurement', provider: { '@id': organization['@id'] }, url: page.url, description: page.description });
   const guide = planningGuides.find(g => page.path === `/guides/${g.slug}`);
   if (guide) graph.push({ '@type': 'Article', headline: guide.title, description: guide.description, mainEntityOfPage: { '@id': `${page.url}#webpage` }, author: { '@id': organization['@id'] }, publisher: { '@id': organization['@id'] }, datePublished: guide.datePublished || '2026-11-13', dateModified: guide.dateModified || '2026-11-13' });
   return { '@context': 'https://schema.org', '@graph': graph };

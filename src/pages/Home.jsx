@@ -40,7 +40,7 @@ export default function Home() {
       <section id="builders" className="hrgx hrgx-block">
         <p className="hrgx-label">For builders</p><h2>Materials priced <em>to your plans.</em></h2>
         <p>Already have drawings? Get a prefab materials package priced to the set you’re building from.</p>
-        <Link className="hrgx-link" to="/contact">Contact HRG about a builder package</Link>
+        <Link className="hrgx-link" to="/build-package">Explore the HRG Build Package</Link>
       </section>
       <section id="publications" className="hrg-start" aria-labelledby="hrg-start-title">
         <div className="hrg-wrap hrg-start-panel">
