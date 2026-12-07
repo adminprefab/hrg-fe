@@ -1,4 +1,5 @@
 import React from "react";
+import { contacts } from "@/lib/contacts";
 import { Link } from "react-router-dom";
 import BrandMark from "./BrandMark";
 
@@ -19,12 +20,6 @@ const SITE_LINKS = [
   { label: "Our Work", to: "/references" },
   { label: "Project Builder", to: "/project-builder" },
   { label: "Contact", to: "/contact" },
-];
-
-const CONTACTS = [
-  { phone: "909.274.0272", email: "sales@hrgprefab.com" },
-  { phone: null, email: "jason@hrgprefab.com" },
-  { phone: null, email: "michael@hrgprefab.com" },
 ];
 
 export default function Footer() {
@@ -59,9 +54,10 @@ export default function Footer() {
         <div>
           <h4 className="text-primary text-xs font-bold uppercase tracking-[0.2em] mb-4">Call</h4>
           <ul className="space-y-3 text-sm text-white">
-            {CONTACTS.filter((c) => c.phone).map((c) => (
+            {contacts.filter((c) => c.phone).map((c) => (
               <li key={c.email}>
-                <a href={`tel:+1${c.phone.replace(/\D/g, "")}`} className="hover:text-primary transition-colors">
+                <a href={`tel:${c.tel}`} className="hover:text-primary transition-colors">
+                  <span className="block text-xs text-white/70">{c.name}</span>
                   {c.phone}
                 </a>
               </li>
@@ -72,7 +68,7 @@ export default function Footer() {
         <div>
           <h4 className="text-primary text-xs font-bold uppercase tracking-[0.2em] mb-4">Email</h4>
           <ul className="space-y-3 text-sm text-white">
-            {CONTACTS.map((c) => (
+            {contacts.map((c) => (
               <li key={c.email}>
                 <a href={`mailto:${c.email}`} className="hover:text-primary transition-colors">
                   {c.email}

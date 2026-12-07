@@ -1,4 +1,5 @@
 import { planningGuides } from './planningGuides';
+import { adminContact } from './contacts.js';
 import { buildCollections } from './collectionData';
 export const SITE_URL = 'https://www.hrgprefab.com';
 const rows = [
@@ -7,7 +8,7 @@ const rows = [
   ['/services', 'Prefab ADU Design, Permits & Materials', 'Explore HRG services for detached ADUs and additions, from feasibility and design to permitting, prefab materials and installation coordination.'],
   ['/projects', 'Prefab ADU & Addition Projects', 'Explore HRG prefab project examples and design ideas for backyard living spaces and additions. Start planning what fits your property.'],
   ['/testimonials', 'Client Testimonials', 'Read client feedback about working with HRG Prefab and explore the next steps for your ADU or addition project.'],
-  ['/contact', 'Contact HRG Prefab', 'Talk with HRG about your property, prefab ADU plans, materials package or project scope. Call 909.274.0272 or send your project details.'],
+  ['/contact', 'Contact HRG Prefab', `Talk with HRG about your property, prefab ADU plans, materials package or project scope. Call ${adminContact.phone} or send your project details.`],
   ['/see-what-fits', 'Check Your Property for a Prefab ADU', 'Share your property and project goals with HRG Prefab to review fit, site requirements and the next steps toward a project budget.'],
   ['/adu-models', '500 & 800 Sq Ft ADU Floor Plans', 'Compare HRG 500 and 800 square foot ADU plans, layouts and options. Review one- and two-bedroom starting points for your property.'],
   ['/compare-500-800', 'Compare 500 vs 800 Sq Ft ADU Plans', 'Compare the space, bedrooms and layout of HRG 500 and 800 square foot ADUs, then review your lot and budget with our team.'],
@@ -48,7 +49,7 @@ export function pageSeo(pathname) {
   return { ...(page || { title: 'Page Not Found | HRG Prefab', description: 'Find prefab ADU plans, materials and project information at HRG Prefab.', noindex: true }), path, url: SITE_URL + (page?.canonicalPath || path), image: page?.image || `${SITE_URL}/assets/hero.webp` };
 }
 export function structuredData(page) {
-  const organization = { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'HRG Prefab', parentOrganization: { '@id': 'https://thehomeremodelgroup.com/#organization', '@type': 'Organization', name: 'The Home Remodel Group', url: 'https://thehomeremodelgroup.com/' }, url: `${SITE_URL}/`, logo: `${SITE_URL}/assets/hrg-wordmark.svg`, telephone: '+1-909-274-0272', email: 'sales@hrgprefab.com' };
+  const organization = { '@type': 'Organization', '@id': `${SITE_URL}/#organization`, name: 'HRG Prefab', parentOrganization: { '@id': 'https://thehomeremodelgroup.com/#organization', '@type': 'Organization', name: 'The Home Remodel Group', url: 'https://thehomeremodelgroup.com/' }, url: `${SITE_URL}/`, logo: `${SITE_URL}/assets/hrg-wordmark.svg`, telephone: adminContact.tel, email: 'sales@hrgprefab.com' };
   const graph = [organization, { '@type': 'WebSite', '@id': `${SITE_URL}/#website`, name: 'HRG Prefab', url: `${SITE_URL}/`, publisher: { '@id': organization['@id'] } }, { '@type': 'WebPage', '@id': `${page.url}#webpage`, url: page.url, name: page.title, description: page.description, isPartOf: { '@id': `${SITE_URL}/#website` } }];
   if (page.path !== '/' && !page.noindex) graph.push({ '@type': 'BreadcrumbList', itemListElement: [{ '@type': 'ListItem', position: 1, name: 'Home', item: `${SITE_URL}/` }, { '@type': 'ListItem', position: 2, name: page.title.replace(' | HRG Prefab', ''), item: page.url }] });
   const guide = planningGuides.find(g => page.path === `/guides/${g.slug}`);

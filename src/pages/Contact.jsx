@@ -1,19 +1,10 @@
 import React, { useState } from "react";
+import { adminContact, contacts } from "@/lib/contacts";
 import { motion } from "framer-motion";
 import { Phone, Mail, MapPin, Clock, Send, CheckCircle } from "lucide-react";
 import { base44 } from "@/api/base44Client";
 import { sendLeadEmail, trackLead } from "@/lib/leadEmail";
 import PageHero from "@/components/shared/PageHero";
-
-const contacts = [
-  {
-    phone: "909.274.0272",
-    phoneHref: "tel:+19092740272",
-    email: "sales@hrgprefab.com",
-  },
-  { email: "jason@hrgprefab.com" },
-  { email: "michael@hrgprefab.com" },
-];
 
 const projectTypes = ["Detached ADU", "Attached Addition", "Not sure yet"];
 
@@ -69,7 +60,7 @@ export default function Contact() {
       setSubmitted(true);
     } catch (err) {
       console.error(err);
-      setError("Something went wrong sending your message. Please try again, or call us at 909.274.0272.");
+      setError(`Something went wrong sending your message. Please try again, or call us at ${adminContact.phone}.`);
     } finally {
       setLoading(false);
     }
@@ -100,8 +91,9 @@ export default function Contact() {
                   transition={{ duration: 0.5, delay: i * 0.1 }}
                   className="border-l-2 border-primary pl-6"
                 >
+                  <h3 className="mb-2 font-heading font-semibold">{c.name}</h3>
                   {c.phone && (
-                    <a href={c.phoneHref} className="flex items-center gap-3 text-foreground/70 hover:text-primary transition-colors mb-2">
+                    <a href={`tel:${c.tel}`} className="flex items-center gap-3 text-foreground/70 hover:text-primary transition-colors mb-2">
                       <Phone className="w-4 h-4 text-primary" /> {c.phone}
                     </a>
                   )}

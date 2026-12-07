@@ -1,4 +1,5 @@
 import { createHash } from 'node:crypto';
+import { adminContact } from '../src/lib/contacts.js';
 import { z } from 'zod';
 import { sources, instructions } from './hrg-chat-knowledge.js';
 
@@ -68,7 +69,7 @@ export function createChatHandler({ env = process.env, fetcher = fetch, limiter 
     const { messages } = input.data;
     const question = messages.at(-1).content;
     if (sensitive.test(question)) return json(reply('Please don’t share passwords, payment details or sensitive financial information here. Use the contact page for help with your account or project.', 'support', ['contact']));
-    if (privateHelp.test(question)) return json(reply('For an existing project, account or payment, contact HRG at sales@hrgprefab.com or 909.274.0272. I can explain the process, but I can’t access private project records, check payments, make changes or send a message on your behalf.', 'support', ['contact']));
+    if (privateHelp.test(question)) return json(reply(`For an existing project, account or payment, contact HRG at ${adminContact.email} or ${adminContact.phone}. I can explain the process, but I can’t access private project records, check payments, make changes or send a message on your behalf.`, 'support', ['contact']));
     if (!enabled()) return json(reply('The AI assistant is currently unavailable. Explore our FAQ or contact HRG for help with your project.', 'unavailable'), 503);
     const ip = (env.VERCEL ? request.headers.get('x-vercel-forwarded-for') : request.headers.get('x-forwarded-for'))?.split(',')[0]?.trim() || 'unknown';
     if (!limiter.acquire(ip)) return json(reply('Chat is busy or has reached its request limit. Please try again later, explore the FAQ or contact HRG.', 'limited'), 429);

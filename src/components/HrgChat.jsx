@@ -1,11 +1,12 @@
 import { useEffect, useRef, useState } from 'react';
+import { adminContact } from '@/lib/contacts';
 import { MessageSquare, X, ArrowUpRight, Send } from 'lucide-react';
 import { useLocation } from 'react-router-dom';
 import './HrgChat.css';
 
 const suggestions = ['What does $100 per sq ft include?', 'Can I use my own contractor?', 'Compare the 500 and 800 sq ft models'];
 const welcome = { role: 'assistant', content: 'A little clarity for your next step. Ask about prefab ADUs, project costs, materials or how HRG works.', mode: 'welcome' };
-const fallback = { role: 'assistant', content: 'Chat is temporarily unavailable. Please try again or contact HRG at sales@hrgprefab.com or 909.274.0272.', mode: 'support', sources: [{ title: 'Talk with HRG', href: '/contact' }] };
+const fallback = { role: 'assistant', content: `Chat is temporarily unavailable. Please try again or contact HRG at ${adminContact.email} or ${adminContact.phone}.`, mode: 'support', sources: [{ title: 'Talk with HRG', href: '/contact' }] };
 const safeLinks = new Set(['/faq', '/compare-500-800', '/finishes', '/see-what-fits', '/contact', '/financing']);
 
 export default function HrgChat() {

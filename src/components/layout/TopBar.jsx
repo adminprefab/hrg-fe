@@ -1,4 +1,5 @@
 import React from "react";
+import { adminContact } from "@/lib/contacts";
 
 export default function TopBar() {
   return (
@@ -8,8 +9,8 @@ export default function TopBar() {
           Prefab additions &amp; ADUs, engineered off-site and assembled on your property.
         </p>
         <div className="flex items-center gap-6">
-          <a href="tel:+19092740272" className="hover:text-white transition-colors">
-            909.274.0272
+          <a href={`tel:${adminContact.tel}`} className="hover:text-white transition-colors">
+            {adminContact.phone}
           </a>
           <a href="mailto:sales@hrgprefab.com" className="hover:text-white transition-colors">
             sales@hrgprefab.com

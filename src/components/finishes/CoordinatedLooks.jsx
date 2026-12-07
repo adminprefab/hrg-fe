@@ -1,4 +1,5 @@
 import React from "react";
+import { adminContact } from "@/lib/contacts";
 import { Check, ChevronDown } from "lucide-react";
 import { COORDINATED_LOOKS } from "@/lib/finishPricing";
 
@@ -46,8 +47,8 @@ export default function CoordinatedLooks({ open, onToggle, applied, onApply }) {
           })}
           <p className="sm:col-span-3 text-sm text-foreground/60">
             Rather talk it through? Call{" "}
-            <a href="tel:+19092740272" className="font-semibold text-primary hover:underline">
-              909.274.0272
+            <a href={`tel:${adminContact.tel}`} className="font-semibold text-primary hover:underline">
+              {adminContact.phone}
             </a>{" "}
             and we'll help you choose.
           </p>

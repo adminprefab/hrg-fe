@@ -1,4 +1,5 @@
 import React from "react";
+import { adminContact } from "@/lib/contacts";
 import { motion } from "framer-motion";
 import { Phone } from "lucide-react";
 import PageHero from "@/components/shared/PageHero";
@@ -149,7 +150,7 @@ export default function Financing() {
             <Phone className="w-5 h-5 text-primary flex-shrink-0 mt-0.5" />
             <p className="text-sm text-foreground/70 leading-relaxed">
               Need help aligning financing with your scope? Call HRG at{" "}
-              <span className="font-semibold text-foreground">909.274.0272</span> and we'll walk you through it.
+              <a href={`tel:${adminContact.tel}`} className="font-semibold text-foreground">{adminContact.phone}</a> and we'll walk you through it.
             </p>
           </motion.div>
         </div>
