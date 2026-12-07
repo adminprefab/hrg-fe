@@ -1,4 +1,5 @@
 import React from "react";
+import { adminContact } from "@/lib/contacts";
 import { Link } from "react-router-dom";
 import { motion } from "framer-motion";
 import { ArrowRight } from "lucide-react";
@@ -44,7 +45,7 @@ export default function FindMyFitSection() {
               <span className="text-sm text-foreground/60">About 2 minutes. No account required.</span>
             </div>
             <p className="mt-6 text-sm text-foreground/50">
-              Prefer to talk? 909.274.0272
+              Prefer to talk? <a href={`tel:${adminContact.tel}`}>{adminContact.phone}</a>
             </p>
           </div>
         </motion.div>

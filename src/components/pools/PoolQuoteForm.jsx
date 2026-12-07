@@ -1,4 +1,5 @@
 import React, { useState } from "react";
+import { adminContact } from "@/lib/contacts";
 import { CheckCircle } from "lucide-react";
 import { money } from "@/lib/projectPricing";
 import { createLead, sendLeadEmail, trackLead } from "@/lib/leadEmail";
@@ -84,7 +85,7 @@ export default function PoolQuoteForm({ selected, onClear }) {
       setSubmitted(true);
     } catch (err) {
       console.error(err);
-      setError("Something went wrong sending your request. Please try again, or call us at 909.274.0272.");
+      setError(`Something went wrong sending your request. Please try again, or call us at ${adminContact.phone}.`);
     } finally {
       setLoading(false);
     }
