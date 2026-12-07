@@ -8,7 +8,7 @@ export const sources = [
   { id: 'models', title: 'Compare 500 and 800 sq ft', href: '/compare-500-800', text: PROTOTYPES.map(p => `${p.name}: ${p.tagline}; ${p.sqft}. ${p.bestFor}`).join('\n') },
   { id: 'finishes', title: 'Explore finishes', href: '/finishes', text: 'Browse HRG finish selections for your project. Layout changes, finishes and options require review against engineering, property conditions and the agreed scope.' },
   { id: 'start', title: 'Start with your property', href: '/see-what-fits', text: 'Use the project builder for an Expected Project Budget, then speak with HRG to review your property and written scope. Estimates are planning tools, not bids, contracts or project approvals.' },
-  { id: 'contact', title: 'Talk with HRG', href: '/contact', text: `For HRG Admin, call Sebastian at ${adminContact.phone} or email ${adminContact.email}. Michael Tsveitel can be reached at ${michaelContact.phone} or ${michaelContact.email}. Jason A. Scott can be reached by email at ${jasonContact.email}. Discuss project scope and property-specific questions with the HRG team.` },
+  { id: 'contact', title: 'Talk with HRG', href: '/contact', text: `Call Admin at ${adminContact.phone} or email ${adminContact.email}. Michael Tsveitel can be reached at ${michaelContact.phone} or ${michaelContact.email}. Jason A. Scott can be reached by email at ${jasonContact.email}. Discuss project scope and property-specific questions with the HRG team.` },
   { id: 'financing', title: 'Explore financing', href: '/financing', text: 'HRG can introduce lending partners. Eligibility, rates, loan terms and approval are determined by the lender. Do not collect financial details in chat.' },
 ];
 
