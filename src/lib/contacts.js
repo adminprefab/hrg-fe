@@ -1,5 +1,5 @@
 export const adminContact = {
-  name: "HRG Admin (Sebastian)",
+  name: "Admin",
   phone: "909.616.1182",
   tel: "+19096161182",
   email: "sales@hrgprefab.com",
