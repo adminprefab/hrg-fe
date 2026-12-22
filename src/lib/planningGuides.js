@@ -1,6 +1,6 @@
 import { competitiveGuides } from './competitiveGuides';
 import { regionalGuides } from './regionalGuides';
-/** @type {Array<{slug:string,title:string,description:string,intro:string,sections:Array<[string,string[]]>,datePublished?:string,dateModified?:string,sources?:string[][]}>} */
+/** @type {Array<{slug:string,title:string,description:string,intro:string,sections:Array<[string,string[]]>,datePublished?:string,dateModified?:string,sources?:string[][],related?:string[][],video?:{src:string,poster:string,captions:string,duration:string,label:string}}>} */
 export const planningGuides = [
   {
     "slug": "prefab-adu-cost",
@@ -112,6 +112,7 @@ export const planningGuides = [
     "title": "Will a prefab ADU fit your property?",
     "description": "Prepare for an HRG property review with an ADU checklist covering site access, utilities, space, intended use, budget and project responsibilities.",
     "intro": "The right floor plan has to fit the property as well as your life. Start with the address, the intended use and the practical conditions that shape design, delivery and construction.",
+    "related": [["plan-a-home-for-every-age", "Planning for accessibility? See the 10 rules for a home that works at 75."]],
     "sections": [
       [
         "Define how the space will be used",
@@ -144,6 +145,46 @@ export const planningGuides = [
           "A website checklist is a planning aid, not a property approval. Feasibility, engineering and local review determine the final scope. HRG supplies prefab systems and coordination services; your hired contractor handles construction under their agreement."
         ]
       ]
+    ]
+  },
+  {
+    slug: "plan-a-home-for-every-age",
+    title: "Plan a home that works at 75",
+    description: "10 planning rules for a home you can stay in: a level entry, 36 inch doors, 48 inch halls, a curbless shower and more. Watch the 1 minute HRG video.",
+    intro: "Most of what makes a home easy to live in later costs little while it is still a drawing, and turns into a remodel once it is built. These are the 10 things HRG checks on every plan.",
+    datePublished: "2026-12-22",
+    dateModified: "2026-12-22",
+    video: {
+      src: "/guides/plan-for-every-age.mp4",
+      poster: "/guides/plan-for-every-age.webp",
+      captions: "/guides/plan-for-every-age.vtt",
+      duration: "PT1M8S",
+      label: "Plan a home that works at 75: the 10 rules in about a minute"
+    },
+    sections: [
+      ["The 10 rules", [
+        "1. Level entry from the garage. No step at the door. The garage slab is set for it before the pour, so ask early whether your city requires a curb.",
+        "2. Primary bedroom on the main floor. It is the one rule that takes real floor area, and the one that decides whether you can stay.",
+        "3. Laundry on the bedroom floor. Next to it, behind it or down the hall, but not a flight of stairs away.",
+        "4. 36 inch interior doors. That leaves about 32 inches clear, enough for a walker or wheelchair.",
+        "5. 48 inch everyday halls. Bedroom to bath and bedroom to kitchen. A wide door on a narrow hall is still hard to turn into.",
+        "6. Bath and toilet-room doors swing out or slide. If someone falls inside, the door still opens. Toilet rooms get at least a 32 inch door.",
+        "7. Solid blocking behind bath walls. Wood backing at every toilet, tub and shower, and along stairs and long halls for a second rail. Photograph it before drywall.",
+        "8. A curbless shower. The floor is recessed where the shower goes, so the finished floor comes out flush.",
+        "9. Stairs ready for a lift. A straight run with an outlet at the top or bottom, or two stacked closets sized to become an elevator later.",
+        "10. Walk the plan at 75. Trace the route from the entry to the kitchen, bedroom and bath. A 5 foot turning circle should fit in the kitchen, primary bath and entry."
+      ]],
+      ["Which rules apply to a backyard home?", [
+        "Most HRG backyard homes are one storey, so rules 2, 3 and 9 are met by the layout. The other seven apply to every plan, whatever its size."
+      ]],
+      ["When each decision is made", [
+        "On the plan: bedroom and laundry location, hall widths, door sizes and swings, and the turning circles. These cost almost nothing to change on paper.",
+        "Before the slab is poured or the floor is framed: the level entry and the recessed shower floor.",
+        "Before drywall: blocking at baths, stairs and halls, and the outlet for a future stair lift."
+      ]],
+      ["Bring it to your plan review", [
+        "Tell us if you plan to stay in the home long term, or if it is for a family member with limited mobility. These are planning choices, not a substitute for local code; your designer confirms the dimensions and details for your property."
+      ]]
     ]
   },
   {

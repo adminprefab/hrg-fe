@@ -56,6 +56,7 @@ export function structuredData(page) {
   if (page.path === '/build-package') graph.push({ '@type': 'Service', name: 'HRG Build Package', serviceType: 'Plan-based prefab building materials procurement', provider: { '@id': organization['@id'] }, url: page.url, description: page.description });
   const guide = planningGuides.find(g => page.path === `/guides/${g.slug}`);
   if (guide) graph.push({ '@type': 'Article', headline: guide.title, description: guide.description, mainEntityOfPage: { '@id': `${page.url}#webpage` }, author: { '@id': organization['@id'] }, publisher: { '@id': organization['@id'] }, datePublished: guide.datePublished || '2026-11-13', dateModified: guide.dateModified || '2026-11-13' });
+  if (guide?.video) graph.push({ '@type': 'VideoObject', name: guide.video.label, description: guide.description, thumbnailUrl: SITE_URL + guide.video.poster, contentUrl: SITE_URL + guide.video.src, uploadDate: guide.datePublished, duration: guide.video.duration, publisher: { '@id': organization['@id'] } });
   return { '@context': 'https://schema.org', '@graph': graph };
 }
 export const robotsFor = page => page.noindex ? 'noindex,follow' : 'index,follow,max-image-preview:large';
