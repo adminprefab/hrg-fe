@@ -12,7 +12,13 @@ export default function PlanningGuides() {
  if (slug && !guide) return <PageNotFound />;
  return <><PageHero image={null} breadcrumb="Planning guides" label="Plan with clarity" title={guide?.title || "A clearer path to your prefab project."} subtitle={guide?.intro || "Compare costs, project scopes and property requirements before choosing your next step."} />
  <section className="py-16 bg-brand-cream"><div className="max-w-3xl mx-auto px-6">
- {guide ? <article><p className="text-sm text-foreground/60 mb-8">By HRG Prefab · Updated {updated}</p>{guide.budgetRows && <section className="mb-10">
+ {guide ? <article><p className="text-sm text-foreground/60 mb-8">By HRG Prefab · Updated {updated}</p>{guide.video && <figure className="mb-12">
+   <video className="w-full aspect-video rounded-lg border border-border bg-background" controls playsInline preload="none" poster={guide.video.poster} aria-label={guide.video.label}>
+     <source src={guide.video.src} type="video/mp4" />
+     <track kind="captions" src={guide.video.captions} srcLang="en" label="English" default />
+   </video>
+   <figcaption className="mt-3 text-sm text-foreground/60">{guide.video.label}</figcaption>
+ </figure>}{guide.related?.map(([id, text]) => <p key={id} className="mb-8"><Link className="font-semibold underline underline-offset-4" to={`/guides/${id}`}>{text}</Link></p>)}{guide.budgetRows &&<section className="mb-10">
    <h2 className="font-heading text-2xl font-semibold mb-4">Backyard home examples by size</h2>
    <p className="mb-4 text-foreground/80">Materials plus delivery only. These are planning examples, not installed prices.</p>
    <dl className="grid gap-4 sm:grid-cols-2">
