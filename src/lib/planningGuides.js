@@ -150,17 +150,10 @@ export const planningGuides = [
   {
     slug: "plan-a-home-for-every-age",
     title: "Plan a home that works at 75",
-    description: "10 planning rules for a home you can stay in: a level entry, 36 inch doors, 48 inch halls, a curbless shower and more. Watch the 1 minute HRG video.",
+    description: "10 planning rules for a home you can stay in: a level entry, 36 inch doors, 48 inch halls, a curbless shower and more.",
     intro: "Most of what makes a home easy to live in later costs little while it is still a drawing, and turns into a remodel once it is built. These are the 10 things HRG checks on every plan.",
     datePublished: "2026-12-22",
     dateModified: "2026-12-22",
-    video: {
-      src: "/guides/plan-for-every-age.mp4",
-      poster: "/guides/plan-for-every-age.webp",
-      captions: "/guides/plan-for-every-age.vtt",
-      duration: "PT1M8S",
-      label: "Plan a home that works at 75: the 10 rules in about a minute"
-    },
     sections: [
       ["The 10 rules", [
         "1. Level entry from the garage. No step at the door. The garage slab is set for it before the pour, so ask early whether your city requires a curb.",
